@@ -39,6 +39,8 @@ shelf.addEventListener('pointermove',event=>{
  const box=card.getBoundingClientRect(),x=event.clientX-box.left,y=event.clientY-box.top;
  card.style.setProperty('--tx',((x/box.width-.5)*12)+'px');
  card.style.setProperty('--ty',((y/box.height-.5)*10)+'px');
+ card.style.setProperty('--tilt-x',((.5-y/box.height)*9)+'deg');
+ card.style.setProperty('--tilt-y',((x/box.width-.5)*9)+'deg');
  card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');
 });
 shelf.addEventListener('pointerout',event=>{
@@ -83,3 +85,34 @@ if(studioIntro){
   setTimeout(finishIntro,3300);
  }
 }
+
+const heroScene = document.querySelector('.hero');
+const sceneMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+let scenePointerX = 0;
+let scenePointerY = 0;
+let sceneFrame = 0;
+
+function updateHeroScene() {
+  sceneFrame = 0;
+  if (!sceneMotion.matches || scrollY > heroScene.offsetHeight) return;
+  heroScene.style.setProperty('--scene-x', scenePointerX + 'px');
+  heroScene.style.setProperty('--scene-y', (scenePointerY + Math.min(scrollY * .16, 120)) + 'px');
+}
+
+function queueHeroScene() {
+  if (!sceneFrame) sceneFrame = requestAnimationFrame(updateHeroScene);
+}
+
+heroScene.addEventListener('pointermove', event => {
+  if (!canAttract.matches) return;
+  const bounds = heroScene.getBoundingClientRect();
+  scenePointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 66;
+  scenePointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 46;
+  queueHeroScene();
+});
+heroScene.addEventListener('pointerleave', () => {
+  scenePointerX = 0;
+  scenePointerY = 0;
+  queueHeroScene();
+});
+window.addEventListener('scroll', queueHeroScene, { passive: true });
