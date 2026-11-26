@@ -32,15 +32,9 @@ function show(){
  const idx=lessons.findIndex(l=>url(l)===location.hash),dlg=$('reader');
  if(idx<0){if(dlg.open)dlg.close();$('book').replaceChildren();return}
  const l=lessons[idx];last=idx;seen.add(idx);try{localStorage.ykLast=idx;localStorage.ykSeen=JSON.stringify([...seen])}catch{}
- $('book').innerHTML='<div class="row"><select aria-label="跳转课页" id="jump">'+lessons.map((x,j)=>'<option value="'+j+'" '+(j===idx?'selected':'')+'>'+courseNames[x.k]+' · '+x.i+'　'+esc(x.title)+'</option>').join('')+'</select><button id="exit">关闭 ×</button></div><img class="slide" src="'+l.k+'/'+l.i+'.jpg" alt="'+esc(l.title)+'">'+l.vid.map(v=>'<video controls preload="metadata" playsinline src="'+v+'"></video>').join('')+'<div class="row"><button id="prev" '+(!idx?'disabled':'')+'>← 上一页</button><small>已读 '+seen.size+' / 99 页</small><button id="next" '+(idx===98?'disabled':'')+'>下一页 →</button></div><details><summary>查看课页文字</summary><p>'+esc(l.body)+'</p></details>';
+ $('book').innerHTML='<div class="row"><select aria-label="跳转课页" id="jump">'+lessons.map((x,j)=>'<option value="'+j+'" '+(j===idx?'selected':'')+'>'+courseNames[x.k]+' · '+x.i+'　'+esc(x.title)+'</option>').join('')+'</select><button id="exit">关闭 ×</button></div><img class="slide" src="'+l.k+'/'+l.i+'.jpg" alt="'+esc(l.title)+'">'+'<div class="row"><button id="prev" '+(!idx?'disabled':'')+'>← 上一页</button><small>已读 '+seen.size+' / 99 页</small><button id="next" '+(idx===98?'disabled':'')+'>下一页 →</button></div>'+l.vid.map(v=>'<video controls preload="metadata" playsinline src="'+v+'"></video>').join('')+'<details><summary>查看课页文字</summary><p>'+esc(l.body)+'</p></details>';
  $('jump').onchange=e=>location.hash=url(lessons[e.target.value]);$('exit').onclick=()=>location.hash='catalog';
  $('prev').onclick=()=>location.hash=url(lessons[idx-1]);$('next').onclick=()=>location.hash=url(lessons[idx+1]);
- const cover=document.createElement('div');
- cover.className='lesson-cover';
- const chapterIndex=chapterNames.indexOf(l.ch);
- cover.style.backgroundImage='linear-gradient(90deg,#101810da,transparent),url(still'+(images[chapterIndex]||40)+'.jpg)';
- const heading=document.createElement('h2');heading.textContent=l.ch;cover.append(heading);
- $('book').prepend(cover);
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
 $('reader').oncancel=e=>{e.preventDefault();location.hash='catalog'};
@@ -62,7 +56,7 @@ shelf.addEventListener('pointerout',event=>{
 let chapterSource = null;
 let fullscreenRequest;
 let classroomFullscreen = false;
-let coverFlight;
+let slideFlight;
 
 shelf.addEventListener('click', event => {
  const link = event.target.closest('a');
@@ -81,10 +75,11 @@ $('reader').addEventListener('close', () => {
  chapterSource = null;
 });
 
-function flyChapterCover(cover, from, to, closing) {
- const artwork = document.createElement('div');
- artwork.className = 'chapter-cover-flight';
- artwork.style.backgroundImage = cover.style.backgroundImage;
+function flyChapterSlide(slide, from, to, closing) {
+ const artwork = document.createElement('img');
+ artwork.className = 'chapter-slide-flight';
+ artwork.src = slide.currentSrc || slide.src;
+ artwork.alt = '';
  artwork.setAttribute('aria-hidden', 'true');
  $('reader').append(artwork);
 
@@ -94,7 +89,7 @@ function flyChapterCover(cover, from, to, closing) {
  });
  const animation = artwork.animate(
   [frame(from, closing ? '6px' : '8px'), frame(to, closing ? '8px' : '6px')],
-  {duration: closing ? 390 : 680, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both'}
+  {duration: closing ? 260 : 380, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both'}
  );
  return {artwork, animation};
 }
@@ -104,39 +99,35 @@ async function transitionLesson() {
  const opening = !$('reader').open && lessons.some(lesson => url(lesson) === pendingHash);
  if (opening) await fullscreenRequest;
  if (pendingHash !== location.hash) return;
- if (coverFlight) {
-  coverFlight.animation.cancel();
-  coverFlight = null;
+ if (slideFlight) {
+  slideFlight.animation.cancel();
+  slideFlight = null;
  }
  const source = chapterSource?.getBoundingClientRect();
  const useMotion = source?.width && source.bottom > 0 && source.top < innerHeight
   && !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate;
  const closing = $('reader').open && !lessons.some(lesson => url(lesson) === pendingHash);
  if (opening) show();
- const cover = $('book').querySelector('.lesson-cover');
- if (!useMotion || !cover || (!opening && !closing)) {
+ const slide = $('book').querySelector('.slide');
+ if (!useMotion || !slide || (!opening && !closing)) {
   if (!opening) show();
   return;
  }
 
- const destination = cover.getBoundingClientRect();
- const flight = flyChapterCover(cover, opening ? source : destination, opening ? destination : source, closing);
- coverFlight = flight;
- cover.style.visibility = 'hidden';
- if (opening) {
-  $('book').animate([{opacity:0, transform:'translateY(18px)'},{opacity:1, transform:'none'}],
-   {duration:500, delay:120, easing:'ease-out', fill:'backwards'});
- }
+ const destination = slide.getBoundingClientRect();
+ const flight = flyChapterSlide(slide, opening ? source : destination, opening ? destination : source, closing);
+ slideFlight = flight;
+ slide.style.visibility = 'hidden';
  try {
   await flight.animation.finished;
  } catch {
   // A new navigation can cancel an in-progress transition.
  } finally {
   flight.artwork.remove();
-  cover.style.removeProperty('visibility');
+  slide.style.removeProperty('visibility');
  }
- if (coverFlight !== flight) return;
- coverFlight = null;
+ if (slideFlight !== flight) return;
+ slideFlight = null;
  if (closing && pendingHash === location.hash) show();
 }
 const beam=document.createElement('div');beam.className='pointer-beam';document.body.prepend(beam);
