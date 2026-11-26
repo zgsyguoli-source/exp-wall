@@ -71,4 +71,15 @@ const beam=document.createElement('div');beam.className='pointer-beam';document.
 document.addEventListener('pointermove',e=>{
  if(!canAttract.matches||$('reader').open)return;
  beam.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
-});
+});const studioIntro=document.getElementById('studio-intro');
+if(studioIntro){
+ if(document.querySelector('#reader[open]')||matchMedia('(prefers-reduced-motion:reduce)').matches)studioIntro.remove();
+ else{
+  const backgroundSections=document.querySelectorAll('body > header, body > main');
+  backgroundSections.forEach(section=>section.inert=true);
+  function finishIntro(){studioIntro.remove();backgroundSections.forEach(section=>section.inert=false)}
+  studioIntro.querySelector('button').onclick=finishIntro;
+  studioIntro.addEventListener('animationend',event=>{if(event.animationName==='studio-out')finishIntro()});
+  setTimeout(finishIntro,3300);
+ }
+}
