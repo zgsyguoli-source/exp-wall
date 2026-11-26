@@ -59,28 +59,85 @@ shelf.addEventListener('pointermove',event=>{
 shelf.addEventListener('pointerout',event=>{
  const card=event.target.closest('.card');if(card&&!card.contains(event.relatedTarget)){card.style.removeProperty('--tx');card.style.removeProperty('--ty')}
 });
-let classroomFullscreen=false;
-shelf.addEventListener('click',event=>{
- const link=event.target.closest('a');if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
- $('reader').style.setProperty('--origin',event.detail?event.clientX+'px '+event.clientY+'px':'50% 50%');
- if(!document.fullscreenElement&&document.fullscreenEnabled){
- document.documentElement.requestFullscreen().then(()=>{classroomFullscreen=true}).catch(()=>{});
+let chapterSource = null;
+let fullscreenRequest;
+let classroomFullscreen = false;
+let coverFlight;
+
+shelf.addEventListener('click', event => {
+ const link = event.target.closest('a');
+ if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+ chapterSource = link.querySelector('.poster');
+ if (!document.fullscreenElement && document.fullscreenEnabled) {
+  fullscreenRequest = document.documentElement.requestFullscreen()
+   .then(() => { classroomFullscreen = true; })
+   .catch(() => {});
  }
 });
-$('reader').addEventListener('close',()=>{
- if(classroomFullscreen&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- classroomFullscreen=false;
+
+$('reader').addEventListener('close', () => {
+ if (classroomFullscreen && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+ classroomFullscreen = false;
+ chapterSource = null;
 });
 
-var originCard;
-function transitionLesson(){
- const closing=$('reader').open&&!lessons.some(l=>url(l)===location.hash);
- const opening=!$('reader').open&&lessons.some(l=>url(l)===location.hash);
- const animate=originCard?.isConnected&&(opening||closing)&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(!animate){show();if(closing){originCard?.classList.remove('transition-source');originCard=null}return}
- const source=originCard;
- const transition=document.startViewTransition(()=>{show();document.body.classList.toggle('reading',!closing)});
- if(closing)transition.finished.finally(()=>{source.classList.remove('transition-source');originCard=null});
+function flyChapterCover(cover, from, to, closing) {
+ const artwork = document.createElement('div');
+ artwork.className = 'chapter-cover-flight';
+ artwork.style.backgroundImage = cover.style.backgroundImage;
+ artwork.setAttribute('aria-hidden', 'true');
+ $('reader').append(artwork);
+
+ const frame = (rect, radius) => ({
+  left: rect.left + 'px', top: rect.top + 'px',
+  width: rect.width + 'px', height: rect.height + 'px', borderRadius: radius
+ });
+ const animation = artwork.animate(
+  [frame(from, closing ? '6px' : '8px'), frame(to, closing ? '8px' : '6px')],
+  {duration: closing ? 390 : 680, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both'}
+ );
+ return {artwork, animation};
+}
+
+async function transitionLesson() {
+ const pendingHash = location.hash;
+ const opening = !$('reader').open && lessons.some(lesson => url(lesson) === pendingHash);
+ if (opening) await fullscreenRequest;
+ if (pendingHash !== location.hash) return;
+ if (coverFlight) {
+  coverFlight.animation.cancel();
+  coverFlight = null;
+ }
+ const source = chapterSource?.getBoundingClientRect();
+ const useMotion = source?.width && source.bottom > 0 && source.top < innerHeight
+  && !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate;
+ const closing = $('reader').open && !lessons.some(lesson => url(lesson) === pendingHash);
+ if (opening) show();
+ const cover = $('book').querySelector('.lesson-cover');
+ if (!useMotion || !cover || (!opening && !closing)) {
+  if (!opening) show();
+  return;
+ }
+
+ const destination = cover.getBoundingClientRect();
+ const flight = flyChapterCover(cover, opening ? source : destination, opening ? destination : source, closing);
+ coverFlight = flight;
+ cover.style.visibility = 'hidden';
+ if (opening) {
+  $('book').animate([{opacity:0, transform:'translateY(18px)'},{opacity:1, transform:'none'}],
+   {duration:500, delay:120, easing:'ease-out', fill:'backwards'});
+ }
+ try {
+  await flight.animation.finished;
+ } catch {
+  // A new navigation can cancel an in-progress transition.
+ } finally {
+  flight.artwork.remove();
+  cover.style.removeProperty('visibility');
+ }
+ if (coverFlight !== flight) return;
+ coverFlight = null;
+ if (closing && pendingHash === location.hash) show();
 }
 const beam=document.createElement('div');beam.className='pointer-beam';document.body.prepend(beam);
 document.addEventListener('pointermove',e=>{
