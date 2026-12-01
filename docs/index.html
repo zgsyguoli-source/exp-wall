@@ -470,20 +470,75 @@
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <p class="eyebrow">WORKBUDDY SKILLS HUB</p>
-          <h2>课程配套 WorkBuddy Skill 实战资源库（持续更新）</h2>
-          <p>专为 <code>gptimage2.6</code> 自然语言格式对齐，彻底告别复杂英文咒语。学员可直接在线预览规则、复制课堂测试词，或下载安装包导入 WorkBuddy。</p>
+          <h2>课程配套 WorkBuddy Skill 实战资源库（按制作步骤 + 行业拆解）</h2>
+          <p>把复杂的 AI 制作拆成<strong>「第 1 步 文生图 → 第 2 步 图生图 → 第 3 步 图生视频」</strong>三个独立助手，再搭配四大行业专用包。全部对齐 <code>gptimage2.6</code> 中文自然语言，点开就能预览、复制测试词或打包下载。</p>
         </div>
 
         <div class="skill-toolbar" data-reveal>
           <div class="filter-pills" role="group" aria-label="Skill 阶段筛选">
             <button class="filter-pill active" type="button" data-filter="all">全部 Skills</button>
-            <button class="filter-pill" type="button" data-filter="2day">2天入门班（4套已上线）</button>
+            <button class="filter-pill" type="button" data-filter="pipeline">按制作步骤（文生图 / 图生图 / 图生视频）</button>
+            <button class="filter-pill" type="button" data-filter="2day">按行业场景（4大类目）</button>
             <button class="filter-pill" type="button" data-filter="pro">9天 / 15天进阶（持续上新）</button>
           </div>
-          <a class="btn btn-primary btn-sm" href="skills/2day/workbuddy-2day-skills-all.zip" download>打包下载 2 天班全部 4 套 Skill (.zip)</a>
+          <a class="btn btn-primary btn-sm" href="skills/2day/workbuddy-2day-skills-all.zip" download>打包下载全部 7 套 Skill (.zip)</a>
         </div>
 
         <div class="grid-2">
+          <!-- Pipeline Step 1: Text to Image -->
+          <article class="card lift-card beam-hover skill-card" data-tier="pipeline" data-reveal data-stagger="0">
+            <div>
+              <span class="badge badge-green">步骤 01 · 文生图</span>
+              <h3>文生图 · 基准资产定妆 Skill</h3>
+              <p>从零开始第一步：输入一句大白话，帮你生成“人物定妆照 / 产品主图 / 场景定调图”的 <code>gptimage2.6</code> 纯中文提示词，先把底子画稳，拒绝英文咒语。</p>
+            </div>
+            <div class="skill-prompt-box">
+              <strong>课堂测试示范词（点击下方可复制）</strong>
+              帮我生成一张徽州古镇清晨水墨感文旅海报主角的基准定妆图提示词
+            </div>
+            <div class="skill-actions">
+              <button class="btn btn-outline btn-sm" type="button" data-preview-md="skills/2day/aigc-t2i-asset-2day/SKILL.md" data-zip-path="skills/2day/aigc-t2i-asset-2day.zip" data-skill-title="步骤 01 · 文生图基准资产定妆">在线预览 SKILL.md</button>
+              <a class="btn btn-soft btn-sm" href="skills/2day/aigc-t2i-asset-2day.zip" download>下载安装包 (.zip)</a>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-prompt="帮我生成一张徽州古镇清晨水墨感文旅海报主角的基准定妆图提示词">复制测试词</button>
+            </div>
+          </article>
+
+          <!-- Pipeline Step 2: Image to Image -->
+          <article class="card lift-card beam-hover skill-card" data-tier="pipeline" data-reveal data-stagger="60">
+            <div>
+              <span class="badge badge-green">步骤 02 · 图生图</span>
+              <h3>图生图 · 垫图连贯分镜与改造 Skill</h3>
+              <p>拿着第 1 步的基准图或手机实拍图，自动生成“严格保持参考图不变”的 4 张连贯分镜或毛坯改精装提示词，彻底解决人物换脸、商品走样问题。</p>
+            </div>
+            <div class="skill-prompt-box">
+              <strong>课堂测试示范词（点击下方可复制）</strong>
+              用刚才的基准图作为参考，生成4张从白墙黛瓦街巷走到茶馆品茗的连贯分镜提示词
+            </div>
+            <div class="skill-actions">
+              <button class="btn btn-outline btn-sm" type="button" data-preview-md="skills/2day/aigc-i2i-storyboard-2day/SKILL.md" data-zip-path="skills/2day/aigc-i2i-storyboard-2day.zip" data-skill-title="步骤 02 · 图生图垫图分镜">在线预览 SKILL.md</button>
+              <a class="btn btn-soft btn-sm" href="skills/2day/aigc-i2i-storyboard-2day.zip" download>下载安装包 (.zip)</a>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-prompt="用刚才的基准图作为参考，生成4张从白墙黛瓦街巷走到茶馆品茗的连贯分镜提示词">复制测试词</button>
+            </div>
+          </article>
+
+          <!-- Pipeline Step 3: Image to Video -->
+          <article class="card lift-card beam-hover skill-card" data-tier="pipeline" data-reveal data-stagger="0">
+            <div>
+              <span class="badge badge-green">步骤 03 · 图生视频</span>
+              <h3>图生视频 · 运镜与首尾帧动态 Skill</h3>
+              <p>把静态图变成 5 秒流畅视频：遵循“只写动作和镜头怎么推，不重写外貌”铁律，附带毛坯变精装、古今转场等首尾帧提示词写法与防崩坏口诀。</p>
+            </div>
+            <div class="skill-prompt-box">
+              <strong>课堂测试示范词（点击下方可复制）</strong>
+              我有4张徽州茶馆和山水画分镜图，请分别帮我写出对应的图生视频运镜提示词
+            </div>
+            <div class="skill-actions">
+              <button class="btn btn-outline btn-sm" type="button" data-preview-md="skills/2day/aigc-i2v-motion-2day/SKILL.md" data-zip-path="skills/2day/aigc-i2v-motion-2day.zip" data-skill-title="步骤 03 · 图生视频运镜动态">在线预览 SKILL.md</button>
+              <a class="btn btn-soft btn-sm" href="skills/2day/aigc-i2v-motion-2day.zip" download>下载安装包 (.zip)</a>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-prompt="我有4张徽州茶馆和山水画分镜图，请分别帮我写出对应的图生视频运镜提示词">复制测试词</button>
+            </div>
+          </article>
+
           <!-- Skill 1 -->
           <article class="card lift-card skill-card" data-tier="2day" data-reveal data-stagger="0">
             <div>
