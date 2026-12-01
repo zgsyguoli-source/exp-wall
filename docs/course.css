@@ -106,19 +106,19 @@ video {
 
 .splash-glow {
   position: absolute;
-  width: 480px;
-  height: 240px;
+  width: min(680px, 88vw);
+  height: min(360px, 46vh);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.14), rgba(217, 119, 6, 0.06) 55%, transparent 75%);
-  filter: blur(28px);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2), rgba(245, 158, 11, 0.1) 52%, transparent 76%);
+  filter: blur(36px);
   pointer-events: none;
   animation: splash-pulse 2.2s var(--ease-out-expo) forwards;
 }
 
 @keyframes splash-pulse {
-  0% { opacity: 0; transform: scale(0.75); }
-  50% { opacity: 1; transform: scale(1.06); }
-  100% { opacity: 0.85; transform: scale(1); }
+  0% { opacity: 0; transform: scale(0.65); }
+  50% { opacity: 1; transform: scale(1.16); }
+  100% { opacity: 0.9; transform: scale(1.04); }
 }
 
 .splash-inner {
@@ -127,52 +127,52 @@ video {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 24px;
+  padding: 28px;
 }
 
 .splash-logo-wrap {
   position: relative;
   overflow: hidden;
-  padding: 10px 18px;
-  border-radius: 20px;
-  animation: splash-logo-in 0.72s var(--ease-out-expo) both;
+  padding: 16px 28px;
+  border-radius: 28px;
+  animation: splash-logo-in 0.85s var(--ease-out-expo) both;
 }
 
 .splash-logo {
-  width: min(360px, 72vw);
+  width: min(560px, 84vw);
   height: auto;
-  filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.12));
+  filter: drop-shadow(0 18px 42px rgba(15, 23, 42, 0.15));
 }
 
 .splash-shimmer {
   position: absolute;
   inset: 0;
-  background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.65) 48%, transparent 74%);
-  transform: translateX(-130%);
-  animation: splash-sweep 0.9s var(--ease-out-expo) 0.42s forwards;
+  background: linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, 0.78) 48%, transparent 78%);
+  transform: translateX(-135%);
+  animation: splash-sweep 1.05s var(--ease-out-expo) 0.42s forwards;
   pointer-events: none;
 }
 
 .splash-line {
-  width: min(240px, 54vw);
-  height: 2px;
-  margin-top: 18px;
+  width: min(380px, 68vw);
+  height: 3px;
+  margin-top: 24px;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, var(--brand), #60a5fa, transparent);
   transform-origin: center;
   transform: scaleX(0);
-  animation: splash-line-in 0.65s var(--ease-out-expo) 0.35s forwards;
+  animation: splash-line-in 0.75s var(--ease-out-expo) 0.35s forwards;
 }
 
 .splash-tagline {
-  margin: 14px 0 0;
-  font-size: 0.92rem;
+  margin: 18px 0 0;
+  font-size: 1.08rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   color: var(--ink-2);
   opacity: 0;
-  transform: translateY(10px);
-  animation: splash-tag-in 0.55s var(--ease-out-expo) 0.5s forwards;
+  transform: translateY(14px);
+  animation: splash-tag-in 0.65s var(--ease-out-expo) 0.52s forwards;
 }
 
 .splash-skip {
@@ -199,12 +199,12 @@ video {
 @keyframes splash-logo-in {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.92);
-    filter: blur(8px);
+    transform: translateY(24px) scale(0.82);
+    filter: blur(10px);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: scale(1);
     filter: blur(0);
   }
 }
@@ -792,6 +792,7 @@ video {
   padding: 24px;
   box-shadow: var(--shadow-sm);
   transform: translate3d(var(--card-tx), var(--card-ty), 0);
+  will-change: transform;
   transition:
     box-shadow 0.32s var(--ease-out-expo),
     transform 0.42s var(--ease-spring),
@@ -851,7 +852,15 @@ video {
     z-index: 4;
     transition:
       box-shadow 0.28s var(--ease-out-expo),
-      transform 0.14s ease-out,
+      transform 0s linear,
+      border-color 0.25s ease;
+  }
+
+  .lift-card.is-entering:hover,
+  .beam-hover.is-entering:hover {
+    transition:
+      box-shadow 0.28s var(--ease-out-expo),
+      transform 0.24s var(--ease-out-expo),
       border-color 0.25s ease;
   }
 

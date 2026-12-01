@@ -183,21 +183,53 @@
     }
   }
 
-  /* 5. Magnetic Primary CTA (dachuiai Magnetic) */
+  /* 5. Magnetic Primary CTA (dachuiai Magnetic) — Smooth rAF Lerp */
   if (canHoverPointer && !prefersReducedMotion) {
     document.querySelectorAll("[data-magnetic]").forEach((area) => {
       const target = area.firstElementChild;
       if (!target) return;
       const range = Number(area.getAttribute("data-range")) || 140;
       const strength = Number(area.getAttribute("data-strength")) || 0.32;
-      let near = false;
+      let tx = 0;
+      let ty = 0;
+      let ts = 1;
+      let cx = 0;
+      let cy = 0;
+      let cs = 1;
+      let rafId = 0;
+
+      const animate = () => {
+        cx += (tx - cx) * 0.24;
+        cy += (ty - cy) * 0.24;
+        cs += (ts - cs) * 0.24;
+        target.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${cs.toFixed(4)})`;
+        if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05 || Math.abs(ts - cs) > 0.0005) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          cx = tx;
+          cy = ty;
+          cs = ts;
+          target.style.transform =
+            tx === 0 && ty === 0 && ts === 1
+              ? ""
+              : `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${ts.toFixed(4)})`;
+          rafId = 0;
+        }
+      };
+
+      const wake = () => {
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      };
 
       const reset = () => {
-        if (!near) return;
-        near = false;
-        target.style.transition = "transform .65s cubic-bezier(.34,1.56,.64,1)";
-        target.style.transform = "translate(0px, 0px) scale(1)";
+        tx = 0;
+        ty = 0;
+        ts = 1;
+        wake();
       };
+
+      target.style.transition = "box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease";
+      target.style.willChange = "transform";
 
       window.addEventListener(
         "pointermove",
@@ -210,32 +242,58 @@
             e.clientY < a.top - range ||
             e.clientY > a.bottom + range
           ) {
-            reset();
+            if (tx !== 0 || ty !== 0 || ts !== 1) reset();
             return;
           }
-          near = true;
-          const r = target.getBoundingClientRect();
+          const r = area.getBoundingClientRect();
           const dx = e.clientX - (r.left + r.width / 2);
           const dy = e.clientY - (r.top + r.height / 2);
           const k = Math.max(0, 1 - Math.hypot(dx, dy) / (range + r.width / 2));
-          const tx = dx * strength * Math.min(1, k * 2);
-          const ty = dy * strength * Math.min(1, k * 2);
-          target.style.transition = "transform .14s ease-out";
-          target.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${(1 + 0.03 * k).toFixed(4)})`;
+          tx = dx * strength * Math.min(1, k * 2);
+          ty = dy * strength * Math.min(1, k * 2);
+          ts = 1 + 0.035 * k;
+          wake();
         },
         { passive: true }
       );
       document.documentElement.addEventListener("pointerleave", reset);
     });
 
-    /* 5b. Magnetic Card Attraction (Compose cleanly with CSS hover scale & border beam) */
+    /* 5b. Magnetic Card Attraction — 60fps rAF Lerp (No Jitter / No Lag) */
     document.querySelectorAll(".lift-card").forEach((card) => {
       const maxShift = card.classList.contains("tier-card") ? 10 : 7;
+      let tx = 0;
+      let ty = 0;
+      let cx = 0;
+      let cy = 0;
+      let rafId = 0;
+      let enterTimer = 0;
 
-      const resetCard = () => {
-        card.style.setProperty("--card-tx", "0px");
-        card.style.setProperty("--card-ty", "0px");
+      const step = () => {
+        cx += (tx - cx) * 0.22;
+        cy += (ty - cy) * 0.22;
+        card.style.setProperty("--card-tx", `${cx.toFixed(2)}px`);
+        card.style.setProperty("--card-ty", `${cy.toFixed(2)}px`);
+        if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          cx = tx;
+          cy = ty;
+          card.style.setProperty("--card-tx", `${tx.toFixed(2)}px`);
+          card.style.setProperty("--card-ty", `${ty.toFixed(2)}px`);
+          rafId = 0;
+        }
       };
+
+      const wake = () => {
+        if (!rafId) rafId = requestAnimationFrame(step);
+      };
+
+      card.addEventListener("pointerenter", () => {
+        card.classList.add("is-entering");
+        clearTimeout(enterTimer);
+        enterTimer = setTimeout(() => card.classList.remove("is-entering"), 240);
+      });
 
       card.addEventListener(
         "pointermove",
@@ -244,15 +302,20 @@
           const r = card.getBoundingClientRect();
           const nx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
           const ny = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
-          const tx = Math.max(-1, Math.min(1, nx)) * maxShift;
-          const ty = Math.max(-1, Math.min(1, ny)) * maxShift;
-          card.style.setProperty("--card-tx", `${tx.toFixed(1)}px`);
-          card.style.setProperty("--card-ty", `${ty.toFixed(1)}px`);
+          tx = Math.max(-1, Math.min(1, nx)) * maxShift;
+          ty = Math.max(-1, Math.min(1, ny)) * maxShift;
+          wake();
         },
         { passive: true }
       );
 
-      card.addEventListener("pointerleave", resetCard);
+      card.addEventListener("pointerleave", () => {
+        clearTimeout(enterTimer);
+        card.classList.remove("is-entering");
+        tx = 0;
+        ty = 0;
+        wake();
+      });
     });
   }
 
