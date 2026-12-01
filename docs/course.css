@@ -984,6 +984,12 @@ video {
   }
 }
 
+.tier-card > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .tier-top {
   display: flex;
   justify-content: space-between;
@@ -992,7 +998,7 @@ video {
 }
 
 .tier-card h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 1.32rem;
 }
 
@@ -1000,28 +1006,31 @@ video {
   margin: 0 0 18px;
   font-size: 0.9rem;
   color: var(--muted);
-  min-height: 46px;
+  min-height: 5.9rem;
 }
 
 .tier-price {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 14px 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   margin-bottom: 16px;
 }
 
 .tier-price strong {
-  font-size: 1.85rem;
+  font-size: 2.38rem;
+  line-height: 1.08;
   font-weight: 800;
   color: var(--ink);
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
 
 .tier-price span {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--muted);
 }
 
@@ -1409,8 +1418,9 @@ video {
 
 /* ================= Contact Banner ================= */
 .cta-banner {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-  color: #fff;
+  background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 52%, #ffffff 100%);
+  color: var(--ink);
+  border: 1px solid #dbeafe;
   border-radius: var(--radius-lg);
   padding: 42px 40px;
   display: grid;
@@ -1424,20 +1434,21 @@ video {
   margin: 10px 0 12px;
   font-size: clamp(1.5rem, 2.4vw, 1.98rem);
   line-height: 1.28;
+  color: var(--ink);
 }
 
 .cta-banner p {
   margin: 0;
-  color: #cbd5e1;
+  color: var(--ink-2);
   font-size: 0.96rem;
 }
 
 .cta-box {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
-  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-md);
 }
 
 .cta-box-qr {
@@ -1454,7 +1465,8 @@ video {
 .cta-info > span {
   display: block;
   font-size: 0.84rem;
-  color: #cbd5e1;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .cta-qr {
@@ -1465,7 +1477,8 @@ video {
   padding: 10px 10px 9px;
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
   flex-shrink: 0;
 }
 
@@ -1491,6 +1504,7 @@ video {
   margin: 6px 0 12px;
   white-space: nowrap;
   letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .cta-address {
@@ -1500,20 +1514,21 @@ video {
   padding: 10px 12px;
   margin-top: 8px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--brand-soft);
+  border: 1px solid #dbeafe;
 }
 
 .cta-address-label {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--brand);
+  font-weight: 600;
   letter-spacing: 0.03em;
 }
 
 .cta-address-text {
   font-size: 0.96rem;
-  font-weight: 600;
-  color: #f8fafc;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .cta-actions {
