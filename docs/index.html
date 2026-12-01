@@ -3,26 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AIGC 实战训练营官网：面向零基础跨行业学员与创作者的 2 天入门营、9 天集中营、15 天精品就业营课程体系，配套 WorkBuddy 实战 Skill 库在线预览与下载。">
-  <title>AIGC 实战训练营｜全行业提效、影视创作与 WorkBuddy Skill 中心</title>
+  <meta name="description" content="印世文化 · 逐帧映画 AIGC 实战训练营官网：面向零基础跨行业学员与创作者的 2 天入门营、9 天集中营、15 天精品就业营课程体系，配套 WorkBuddy 实战 Skill 库在线预览与下载。">
+  <title>Insee 印世文化｜AIGC 实战训练营 · 全行业提效与 WorkBuddy Skill 中心</title>
   <link rel="stylesheet" href="course.css">
   <script src="course.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
+  <!-- Splash Opening Curtain (Logo Cutout) -->
+  <div id="splash-screen" class="splash-screen" role="dialog" aria-label="印世文化开屏动画" aria-modal="false">
+    <div class="splash-grid" aria-hidden="true"></div>
+    <div class="splash-glow" aria-hidden="true"></div>
+    <div class="splash-inner">
+      <div class="splash-logo-wrap">
+        <img src="assets/brand/insee-logo.png" alt="Insee 印世文化｜逐帧映画" class="splash-logo" width="1529" height="497">
+        <span class="splash-shimmer" aria-hidden="true"></span>
+      </div>
+      <div class="splash-line" aria-hidden="true"></div>
+      <p class="splash-tagline">AIGC 实战训练营 · 全行业商业内容生产力</p>
+    </div>
+    <button id="splash-skip" class="splash-skip" type="button" aria-label="跳过开屏动画">跳过开屏</button>
+  </div>
+
+  <!-- Sticky Glass Header (dachuiai Sticky Header) -->
+  <header id="site-header" class="site-header">
+    <div class="header-backdrop" aria-hidden="true"></div>
     <div class="wrap nav-bar">
-      <a class="brand" href="#top">
-        <span class="brand-mark">AI</span>
-        <span>AIGC 实战训练营<small>印世文化 · 课程与Skill中心</small></span>
+      <a class="brand" href="#top" aria-label="Insee 印世文化 首页">
+        <img src="assets/brand/insee-logo.png" alt="Insee 印世文化｜逐帧映画" class="brand-logo" width="1529" height="497">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-title">AIGC 实战训练营<small>课程与 Skill 中心</small></span>
       </a>
-      <button id="mobile-toggle" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="nav-links">菜单</button>
+      <button id="mobile-toggle" class="mobile-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="切换导航菜单">
+        <span class="ham-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>菜单</span>
+      </button>
       <nav id="nav-links" class="nav-links" aria-label="主导航">
         <a href="#industries">行业赋能</a>
         <a href="#tiers">课程体系</a>
         <a href="#two-day">2天课表</a>
         <a href="#skills">Skill 下载</a>
         <a href="#cases">真实案例</a>
-        <a href="./film-lab/">映课课堂</a>
+        <a href="#faq">常见问题</a>
         <a href="./portfolio.html">导师作品集</a>
       </nav>
       <div class="nav-actions">
@@ -32,33 +53,47 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero Section (Launch UI + Fluid Background + Magnetic Primary CTA + Count Up) -->
     <section class="hero">
+      <canvas id="hero-fluid" class="hero-fluid" aria-hidden="true"></canvas>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div>
-          <span class="pill"><span class="pill-dot"></span>2026 实战训练营 · 2天入门 / 9天进阶 / 15天就业</span>
+        <div class="hero-copy">
+          <span class="pill">
+            <span class="pill-dot"></span>
+            2026 实战训练营 · 2天入门 / 9天进阶 / 15天就业
+          </span>
           <h1>学的不只是 AI 工具，<br>而是人人都能落地的 <em>商业内容生产力</em></h1>
           <p class="hero-lead">
             无论你是装修建材老板、实体门店商家、电商运营，还是想转行/做自媒体的零基础小白，
             通过「极简脚本 + WorkBuddy Skill + gptimage2.6 + 图生视频」标准化工作流，两天就能做出可获客、可展示的高级感短片。
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#tiers">查看三阶课程与学费</a>
+            <div class="magnetic-wrap" data-magnetic data-range="140" data-strength="0.32">
+              <a class="btn btn-primary btn-hero shimmer-btn" href="#tiers">
+                <span>查看三阶课程与学费</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
             <a class="btn btn-outline" href="#skills">下载 WorkBuddy Skills</a>
-            <a class="btn btn-soft" href="./film-lab/">进入映课在线课堂 ↗</a>
+            <a class="btn btn-soft" href="#cases">观看实战短片案例</a>
           </div>
-          <div class="hero-kpis">
+          <div class="hero-kpis" id="hero-kpis">
             <div class="kpi-item">
-              <strong>2天 / 9天 / 15天</strong>
-              <span>从零基础体验到就业交付</span>
+              <strong><span data-countup="3" data-suffix=" 阶">3 阶</span></strong>
+              <span>2天入门 / 9天商用 / 15天就业</span>
             </div>
             <div class="kpi-item">
-              <strong>4 大核心赛道</strong>
+              <strong><span data-countup="4" data-suffix=" 大赛道">4 大赛道</span></strong>
               <span>商业广告·漫剧·短剧·IP科普</span>
             </div>
             <div class="kpi-item">
-              <strong>开箱即用 Skill</strong>
-              <span>持续更新的工作流技能包</span>
+              <strong><span data-countup="20" data-suffix=" 秒成片">20 秒成片</span></strong>
+              <span>零基础周末两天带走首部作品</span>
+            </div>
+            <div class="kpi-item">
+              <strong><span data-countup="100" data-suffix="%">100%</span></strong>
+              <span>配套开箱即用 WorkBuddy Skill</span>
             </div>
           </div>
         </div>
@@ -105,14 +140,14 @@
     <!-- Cross-Industry Empowerment -->
     <section id="industries" class="section">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <p class="eyebrow">CROSS-INDUSTRY EMPOWERMENT</p>
           <h2>不是只有影视人才学 AIGC：四大高频变现与提效场景</h2>
           <p>同一套底层方法论，套进不同行业就是截然不同的商业竞争力。2 天周末班帮小白快速入门，9 天与 15 天营带做完整商业交付。</p>
         </div>
 
         <div class="grid-2">
-          <article class="card industry-card">
+          <article class="card lift-card industry-card" data-reveal data-stagger="0">
             <div class="tag-row">
               <span class="badge badge-blue">类目 01 · 实体与商家最爱</span>
               <span class="badge badge-green">上手度 ★★★★★</span>
@@ -125,7 +160,7 @@
             </div>
           </article>
 
-          <article class="card industry-card">
+          <article class="card lift-card industry-card" data-reveal data-stagger="60">
             <div class="tag-row">
               <span class="badge badge-blue">类目 02 · 小白副业首选</span>
               <span class="badge badge-green">上手度 ★★★★★</span>
@@ -138,7 +173,7 @@
             </div>
           </article>
 
-          <article class="card industry-card">
+          <article class="card lift-card industry-card" data-reveal data-stagger="0">
             <div class="tag-row">
               <span class="badge badge-amber">类目 03 · 职业高薪方向</span>
               <span class="badge badge-amber">进阶度 ★★★★☆</span>
@@ -151,7 +186,7 @@
             </div>
           </article>
 
-          <article class="card industry-card">
+          <article class="card lift-card industry-card" data-reveal data-stagger="60">
             <div class="tag-row">
               <span class="badge badge-blue">类目 04 · 个人 IP 打造</span>
               <span class="badge badge-green">上手度 ★★★★☆</span>
@@ -167,18 +202,18 @@
       </div>
     </section>
 
-    <!-- 3 Tiers -->
+    <!-- 3 Tiers (with Border Beam on Featured Tier) -->
     <section id="tiers" class="section section-white">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <p class="eyebrow">TRAINING ROADMAP</p>
           <h2>一套完整课程，三种学习节奏：从体验入局到商用就业</h2>
           <p>建议零基础先从 2 天周末营跑通最小闭环；需要独立接单、做行业定制 Skill 或求职作品集，直接衔接 9 天/15 天集中营。</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-3 tier-grid">
           <!-- 2 Day -->
-          <article class="card tier-card">
+          <article class="card lift-card tier-card" data-reveal data-stagger="0">
             <div>
               <div class="tier-top">
                 <span class="badge badge-blue">营一 · 周末入门</span>
@@ -202,33 +237,38 @@
             <a class="btn btn-outline" href="#two-day">查看 2 天详细课表</a>
           </article>
 
-          <!-- 9 Day -->
-          <article class="card tier-card featured">
-            <div>
-              <div class="tier-top">
-                <span class="badge badge-blue">营二 · 实战主力</span>
-                <span class="badge badge-amber">商用 / 接单推荐</span>
+          <!-- 9 Day (Featured with Border Beam) -->
+          <div class="border-beam-wrap" data-reveal data-stagger="60">
+            <span class="bb-layer bb-glow" aria-hidden="true"></span>
+            <article class="card tier-card featured">
+              <div>
+                <div class="tier-top">
+                  <span class="badge badge-blue">营二 · 实战主力</span>
+                  <span class="badge badge-amber">商用 / 接单推荐</span>
+                </div>
+                <h3>9 天全脱产集中训练营</h3>
+                <p class="tier-desc">解决 2 天班解决不了的跨场景换脸、复杂动作与商业叙事问题，每天 1 项明确交付，学完即可接单或自用。</p>
+                <div class="tier-price">
+                  <strong>¥6,800</strong>
+                  <span>/ 人（学生价 ¥6,200 · 不含算力）</span>
+                </div>
+                <div class="tier-promo">预付 100 抵 500｜3 人团报每人再减 200｜20 人精品小班</div>
+                <ul class="tier-list">
+                  <li>9 天全脱产 + 晚自习 18:00–20:00 导师 1v1 辅导</li>
+                  <li>人物三视图工程、Seed 锁定与多模型协同控制</li>
+                  <li>多音色配音对口型 + 精细调色剪辑精修</li>
+                  <li>含商业提案报价模板、账号孵化与企业专属 Skill 定制</li>
+                  <li>结业带走：1 部完整原创短片 + 全套分镜剧本 + 2 个月社群</li>
+                </ul>
               </div>
-              <h3>9 天全脱产集中训练营</h3>
-              <p class="tier-desc">解决 2 天班解决不了的跨场景换脸、复杂动作与商业叙事问题，每天 1 项明确交付，学完即可接单或自用。</p>
-              <div class="tier-price">
-                <strong>¥6,800</strong>
-                <span>/ 人（学生价 ¥6,200 · 不含算力）</span>
-              </div>
-              <div class="tier-promo">预付 100 抵 500｜3 人团报每人再减 200｜20 人精品小班</div>
-              <ul class="tier-list">
-                <li>9 天全脱产 + 晚自习 18:00–20:00 导师 1v1 辅导</li>
-                <li>人物三视图工程、Seed 锁定与多模型协同控制</li>
-                <li>多音色配音对口型 + 精细调色剪辑精修</li>
-                <li>含商业提案报价模板、账号孵化与企业专属 Skill 定制</li>
-                <li>结业带走：1 部完整原创短片 + 全套分镜剧本 + 2 个月社群</li>
-              </ul>
-            </div>
-            <a class="btn btn-primary" href="#enroll">咨询 9 天集中营名额</a>
-          </article>
+              <a class="btn btn-primary shimmer-btn" href="#enroll">咨询 9 天集中营名额</a>
+            </article>
+            <span class="bb-layer bb-ring" aria-hidden="true"></span>
+            <span class="bb-layer bb-ring bb-ring-2" aria-hidden="true"></span>
+          </div>
 
           <!-- 15 Day -->
-          <article class="card tier-card">
+          <article class="card lift-card tier-card" data-reveal data-stagger="120">
             <div>
               <div class="tier-top">
                 <span class="badge badge-blue">营三 · 就业保障</span>
@@ -254,7 +294,7 @@
         </div>
 
         <!-- Comparison Table -->
-        <div class="table-wrap">
+        <div class="table-wrap" data-reveal>
           <table class="compare-table" aria-label="三类训练营详细对比表">
             <thead>
               <tr>
@@ -301,22 +341,23 @@
       </div>
     </section>
 
-    <!-- 2-Day Syllabus -->
+    <!-- 2-Day Syllabus (with Sliding Tabs Indicator) -->
     <section id="two-day" class="section">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <p class="eyebrow">2-DAY WEEKEND SYLLABUS</p>
           <h2>2 天零基础周末班：两天如何从“纯小白”到“带走一条片”</h2>
           <p>拒绝晦涩技术词，采用「先体验痛点 → 再用 WorkBuddy Skill 提效 → 学会微调修改」的教学节奏，确保零基础也能跟得上。</p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="2天课表切换">
-          <button class="tab-btn active" type="button" data-day="day1">Day 1｜破认知 · 定赛道 · 脚本与生图</button>
-          <button class="tab-btn" type="button" data-day="day2">Day 2｜图生视频 · 配音剪辑 · 商业进阶</button>
+        <div class="tabs-bar" role="tablist" aria-label="2天课表切换">
+          <span class="tabs-indicator" aria-hidden="true"></span>
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-day="day1">Day 1｜破认知 · 定赛道 · 脚本与生图</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-day="day2">Day 2｜图生视频 · 配音剪辑 · 商业进阶</button>
         </div>
 
         <!-- Day 1 -->
-        <div class="day-panel active" data-day="day1">
+        <div class="day-panel active" role="tabpanel" data-day="day1">
           <article class="card session-card">
             <span class="session-time">DAY 1 上午 · 09:30 – 11:30</span>
             <h3>AIGC 时代大势、全行业冲击与个人破局杠杆</h3>
@@ -357,7 +398,7 @@
         </div>
 
         <!-- Day 2 -->
-        <div class="day-panel" data-day="day2">
+        <div class="day-panel" role="tabpanel" data-day="day2">
           <article class="card session-card">
             <span class="session-time">DAY 2 上午 · 09:30 – 11:30</span>
             <h3>AI 视频生成基础、运镜指令与首尾帧魔法</h3>
@@ -402,13 +443,13 @@
     <!-- WorkBuddy Skills Repository -->
     <section id="skills" class="section section-white">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <p class="eyebrow">WORKBUDDY SKILLS HUB</p>
           <h2>课程配套 WorkBuddy Skill 实战资源库（持续更新）</h2>
           <p>专为 <code>gptimage2.6</code> 自然语言格式对齐，彻底告别复杂英文咒语。学员可直接在线预览规则、复制课堂测试词，或下载安装包导入 WorkBuddy。</p>
         </div>
 
-        <div class="skill-toolbar">
+        <div class="skill-toolbar" data-reveal>
           <div class="filter-pills" role="group" aria-label="Skill 阶段筛选">
             <button class="filter-pill active" type="button" data-filter="all">全部 Skills</button>
             <button class="filter-pill" type="button" data-filter="2day">2天入门班（4套已上线）</button>
@@ -419,7 +460,7 @@
 
         <div class="grid-2">
           <!-- Skill 1 -->
-          <article class="card skill-card" data-tier="2day">
+          <article class="card lift-card skill-card" data-tier="2day" data-reveal data-stagger="0">
             <div>
               <span class="badge badge-blue">2天入门班 · 类别 01</span>
               <h3>商业广告与行业赋能 Skill</h3>
@@ -437,7 +478,7 @@
           </article>
 
           <!-- Skill 2 -->
-          <article class="card skill-card" data-tier="2day">
+          <article class="card lift-card skill-card" data-tier="2day" data-reveal data-stagger="60">
             <div>
               <span class="badge badge-blue">2天入门班 · 类别 02</span>
               <h3>AI 漫剧与动画故事 Skill</h3>
@@ -455,7 +496,7 @@
           </article>
 
           <!-- Skill 3 -->
-          <article class="card skill-card" data-tier="2day">
+          <article class="card lift-card skill-card" data-tier="2day" data-reveal data-stagger="0">
             <div>
               <span class="badge badge-blue">2天入门班 · 类别 03</span>
               <h3>AI 真人短剧与剧情片 Skill</h3>
@@ -473,7 +514,7 @@
           </article>
 
           <!-- Skill 4 -->
-          <article class="card skill-card" data-tier="2day">
+          <article class="card lift-card skill-card" data-tier="2day" data-reveal data-stagger="60">
             <div>
               <span class="badge badge-blue">2天入门班 · 类别 04</span>
               <h3>IP 科普与创意视觉短片 Skill</h3>
@@ -491,7 +532,7 @@
           </article>
 
           <!-- Coming Soon Pro Skills -->
-          <article class="card skill-card coming-soon" data-tier="pro">
+          <article class="card skill-card coming-soon" data-tier="pro" data-reveal data-stagger="0">
             <div>
               <span class="badge badge-amber">9天集中营 · 即将上线</span>
               <h3>工业级长剧分镜与角色三视图资产 Skill 矩阵</h3>
@@ -502,7 +543,7 @@
             </div>
           </article>
 
-          <article class="card skill-card coming-soon" data-tier="pro">
+          <article class="card skill-card coming-soon" data-tier="pro" data-reveal data-stagger="60">
             <div>
               <span class="badge badge-amber">15天精品营 · 即将上线</span>
               <h3>企业专属行业 Skill 定制与商业提案报价 Skill</h3>
@@ -519,14 +560,14 @@
     <!-- Case Previews -->
     <section id="cases" class="section">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <p class="eyebrow">REAL OUTPUT DEMOS</p>
           <h2>实战产出参考：从商业家居到真人短剧的真实视听表现</h2>
-          <p>以下为导师实战作品片段演示。点击上方「映课课堂」可学习镜头景别与运镜操作手册，点击「导师作品集」查看完整资产图与项目案例。</p>
+          <p>以下为导师实战作品片段演示。点击顶部或底部「导师作品集」可查看完整资产图、项目拆解与更多商业成片。</p>
         </div>
 
         <div class="grid-3">
-          <article class="card demo-card">
+          <article class="card lift-card demo-card" data-reveal data-stagger="0">
             <div class="demo-media">
               <video controls playsinline preload="none" poster="videos/interiors.jpg" src="videos/interiors.mp4"></video>
             </div>
@@ -537,7 +578,7 @@
             </div>
           </article>
 
-          <article class="card demo-card">
+          <article class="card lift-card demo-card" data-reveal data-stagger="60">
             <div class="demo-media">
               <video controls playsinline preload="none" poster="videos/boys-only.jpg" src="videos/boys-only.mp4"></video>
             </div>
@@ -548,7 +589,7 @@
             </div>
           </article>
 
-          <article class="card demo-card">
+          <article class="card lift-card demo-card" data-reveal data-stagger="120">
             <div class="demo-media">
               <video controls playsinline preload="none" poster="videos/one-take.jpg" src="videos/one-take.mp4"></video>
             </div>
@@ -562,10 +603,71 @@
       </div>
     </section>
 
-    <!-- Enrollment Banner -->
-    <section id="enroll" class="section section-white">
+    <!-- FAQ Accordion (Launch UI Structure) -->
+    <section id="faq" class="section section-white">
       <div class="wrap">
-        <div class="cta-banner">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+          <h2>报名与学习常见问题解答</h2>
+          <p>针对零基础跨行业学员最关心的上手难度、WorkBuddy Skill 导入与后续进阶权益做统一说明。</p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>我完全没有学过设计、剪辑或英文，2 天周末班能跟得上吗？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                可以。2 天入门班专门为零基础跨行业人群设计，全套 WorkBuddy Skill 已对齐 <code>gptimage2.6</code> 中文自然语言规则，彻底淘汰复杂英文咒语和参数代码；你只需用大白话描述行业需求，再按课堂“先定基准图再垫图出片”的 3 步流程操作即可。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>学费里包含第三方 AI 平台的算力成本吗？课堂上需要自己充值多少？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                三个训练营学费（¥2,580 / ¥6,800 / ¥8,800）均<strong>不含第三方 AI 平台算力成本</strong>。课堂上导师会重点传授“先定资产再抽卡”和“图生视频止损口诀”，帮你用极低成本把算力花在刀刃上，避免盲目抽卡浪费。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>页面里的 WorkBuddy Skill 怎么下载并使用？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                在本页「Skill 下载」板块点击「在线预览 SKILL.md」可直接查看完整提示词逻辑，或点击「下载安装包 (.zip)」下载后导入 WorkBuddy 客户端。课堂上我们也会先带大家 15 分钟手写体验，再正式切入 Skill 提效。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>如果先报 2 天入门班，之后想升级 9 天集中营或 15 天就业营怎么办？</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                2 天班结业时会现场发布老学员专属升级通道与优惠政策；同时 9 天班提供学生价 ¥6,200 与 3 人团报减免，15 天就业班支持早鸟减 ¥1,000 及满勤未达标免费重修/退 50% 学费保障，具体名额可联系课程顾问高老师确认。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enrollment Banner -->
+    <section id="enroll" class="section">
+      <div class="wrap">
+        <div class="cta-banner" data-reveal>
           <div>
             <span class="badge badge-amber">2026 年 12 月开课 · 小班制招满即止</span>
             <h2>先用 2 天迈出第一步，再用作品打开更大商业空间</h2>
@@ -577,9 +679,9 @@
           <div class="cta-box">
             <span>课程顾问 · 报名与企业内训咨询</span>
             <strong>高老师 176 6374 2130</strong>
-            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <div class="cta-actions">
               <a class="btn btn-primary btn-sm" href="tel:17663742130">拨打咨询电话</a>
-              <a class="btn btn-outline btn-sm" style="background:#fff; color:#0f172a;" href="./film-lab/">试看映课线上教材</a>
+              <a class="btn btn-outline btn-sm btn-light-solid" href="./portfolio.html">浏览导师作品集</a>
             </div>
           </div>
         </div>
@@ -589,15 +691,29 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <div>AIGC 实战训练营 · 印世文化｜从认知破局、WorkBuddy Skill 提效到商业成片交付</div>
+      <div class="footer-brand">
+        <img src="assets/brand/insee-logo.png" alt="Insee 印世文化｜逐帧映画" class="footer-logo" width="1529" height="497">
+        <span>AIGC 实战训练营｜从认知破局、WorkBuddy Skill 提效到商业成片交付</span>
+      </div>
       <div class="footer-links">
         <a href="#tiers">课程体系</a>
         <a href="#skills">WorkBuddy Skills</a>
-        <a href="./film-lab/">映课课堂</a>
+        <a href="#faq">常见问题</a>
         <a href="./portfolio.html">导师作品集</a>
       </div>
     </div>
   </footer>
+
+  <!-- Back to Top with Reading Progress Ring (dachuiai Back to Top) -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" aria-hidden="true" tabindex="-1">
+    <svg viewBox="0 0 48 48" class="btt-ring" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" class="btt-track"></circle>
+      <circle cx="24" cy="24" r="21" class="btt-progress" id="btt-progress"></circle>
+    </svg>
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="btt-arrow" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
 
   <!-- Skill Preview Modal -->
   <dialog id="skill-modal" class="skill-modal" aria-labelledby="modal-title">
