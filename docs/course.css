@@ -1371,6 +1371,29 @@ video {
   margin: 4px 0 10px;
 }
 
+.cta-address {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cta-address-label {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  letter-spacing: 0.03em;
+}
+
+.cta-address-text {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
 .cta-actions {
   display: flex;
   flex-wrap: wrap;
