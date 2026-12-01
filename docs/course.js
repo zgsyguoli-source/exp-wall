@@ -227,6 +227,33 @@
       );
       document.documentElement.addEventListener("pointerleave", reset);
     });
+
+    /* 5b. Magnetic Card Attraction (Compose cleanly with CSS hover scale & border beam) */
+    document.querySelectorAll(".lift-card").forEach((card) => {
+      const maxShift = card.classList.contains("tier-card") ? 10 : 7;
+
+      const resetCard = () => {
+        card.style.setProperty("--card-tx", "0px");
+        card.style.setProperty("--card-ty", "0px");
+      };
+
+      card.addEventListener(
+        "pointermove",
+        (e) => {
+          if (e.pointerType === "touch") return;
+          const r = card.getBoundingClientRect();
+          const nx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+          const ny = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+          const tx = Math.max(-1, Math.min(1, nx)) * maxShift;
+          const ty = Math.max(-1, Math.min(1, ny)) * maxShift;
+          card.style.setProperty("--card-tx", `${tx.toFixed(1)}px`);
+          card.style.setProperty("--card-ty", `${ty.toFixed(1)}px`);
+        },
+        { passive: true }
+      );
+
+      card.addEventListener("pointerleave", resetCard);
+    });
   }
 
   /* 6. Count Up KPI Numbers (dachuiai Count Up) */
