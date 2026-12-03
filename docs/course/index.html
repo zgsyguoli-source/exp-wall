@@ -201,9 +201,12 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
+    }
+    section[id] {
+      scroll-margin-top: 74px;
     }
     .topbar-inner {
       display: flex;
@@ -224,6 +227,7 @@
     .brand img {
       height: 24px;
       width: auto;
+      display: block;
     }
     .nav-links {
       display: flex;
@@ -236,9 +240,34 @@
       font-weight: 600;
       color: var(--ink-sub);
       transition: color 0.18s;
+      white-space: nowrap;
     }
     .nav-links a:hover {
       color: var(--accent);
+    }
+    @media (max-width: 768px) {
+      .topbar {
+        position: relative;
+        top: auto;
+      }
+      section[id] {
+        scroll-margin-top: 16px;
+      }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 0;
+      }
+      .nav-links {
+        width: 100%;
+        gap: 12px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
     }
 
     /* ================= 3. 滚动渐显基础动效 ================= */
@@ -2928,10 +2957,6 @@
     };
 
     function getMediaUrl(path) {
-      var isDirectLocal = location.protocol === 'file:' || location.port === '18765';
-      if (!isDirectLocal && path.indexOf('media/') === 0) {
-        return 'http://127.0.0.1:18765/' + path;
-      }
       return path;
     }
 
@@ -3424,31 +3449,7 @@
 
     function initMediaFallback() {
       var notice = document.getElementById('previewNotice');
-      var isDirectLocal = location.protocol === 'file:' || location.port === '18765';
-      if (isDirectLocal) {
-        if (notice) notice.style.display = 'none';
-        return;
-      }
-      var fallbackBase = 'http://127.0.0.1:18765/media/';
-      document.querySelectorAll('img[src^="media/"]').forEach(function (el) {
-        el.setAttribute('src', el.getAttribute('src').replace('media/', fallbackBase));
-      });
-      document.querySelectorAll('[onclick*="media/"]').forEach(function (el) {
-        var handler = el.getAttribute('onclick');
-        if (handler) el.setAttribute('onclick', handler.replace('media/', fallbackBase));
-      });
-      document.querySelectorAll('video').forEach(function (el) {
-        var poster = el.getAttribute('poster');
-        var src = el.getAttribute('src');
-        if (poster && poster.indexOf('media/') === 0) el.setAttribute('poster', poster.replace('media/', fallbackBase));
-        if (src && src.indexOf('media/') === 0) {
-          el.setAttribute('src', src.replace('media/', fallbackBase));
-          el.load();
-        }
-      });
-      fetch(fallbackBase + 'ad-perfume.jpg', { mode: 'cors' })
-        .then(function (r) { if (r.ok && notice) notice.style.display = 'none'; })
-        .catch(function () {});
+      if (notice) notice.style.display = 'none';
     }
 
     renderDecks();
