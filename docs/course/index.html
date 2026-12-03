@@ -574,6 +574,212 @@
       margin-top: 6px;
     }
 
+    /* ================= 商业变现实战工作台 & 账号案例墙 ================= */
+    .monetize-showcase {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--line);
+    }
+    .monetize-block-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .monetize-block-head:first-child { margin-top: 0; }
+    .monetize-block-head h4 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .monetize-block-head span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .acct-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .acct-wall-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s, border-color 0.2s;
+    }
+    .acct-wall-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(229, 57, 46, 0.35);
+    }
+    .acct-wall-shot {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #f1f5f9;
+      overflow: hidden;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+    }
+    .acct-wall-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .acct-plat-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: #ff2442;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .acct-plat-badge.bili { background: #00aeec; }
+    .acct-zoom-tip {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.72);
+    }
+    .acct-wall-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .acct-wall-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .acct-wall-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .acct-wall-fans {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(229, 57, 46, 0.08);
+      border: 1px solid rgba(229, 57, 46, 0.22);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .acct-wall-fans.blue {
+      color: #0369a1;
+      background: #e0f2fe;
+      border-color: #bae6fd;
+    }
+    .acct-wall-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+    .acct-wall-desc {
+      font-size: 0.76rem;
+      line-height: 1.48;
+      color: var(--ink-sub);
+    }
+
+    .ad-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ad-pair-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .ad-pair-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 6px;
+      background: #0f172a;
+    }
+    .ad-pair-pane {
+      position: relative;
+      aspect-ratio: 9 / 15;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #1e293b;
+    }
+    .ad-pair-pane img,
+    .ad-pair-pane video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ad-pair-pane img { cursor: pointer; }
+    .ad-pane-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.78);
+      pointer-events: none;
+    }
+    .ad-pair-body {
+      padding: 10px 11px 11px;
+    }
+    .ad-pair-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .ad-pair-sub {
+      font-size: 0.74rem;
+      color: var(--ink-sub);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 1120px) {
+      .acct-wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ad-pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .acct-wall-grid { grid-template-columns: 1fr; }
+      .ad-pair-grid { grid-template-columns: 1fr; }
+    }
+
     /* 联系二维码卡片 */
     .contact-qr-section {
       padding: 52px 0 36px;
@@ -1515,34 +1721,6 @@
     .lightbox-zoom-pill.is-hidden {
       display: none;
     }
-    .lightbox-caption-bar {
-      display: none !important;
-      position: fixed;
-      bottom: 34px;
-      left: 50%;
-      transform: translateX(-50%);
-      max-width: min(860px, 84vw);
-      padding: 8px 18px;
-      border-radius: 10px;
-      background: rgba(10, 12, 16, 0.68);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      text-align: center;
-      pointer-events: none;
-      z-index: 10004;
-    }
-    .lightbox-caption-title {
-      color: #FFFFFF;
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-    .lightbox-caption-desc {
-      margin-top: 4px;
-      color: rgba(248, 250, 252, 0.72);
-      font-size: 0.86rem;
-      line-height: 1.45;
-    }
     .lightbox-close {
       pointer-events: auto;
       width: 42px;
@@ -1599,19 +1777,6 @@
     }
     .lightbox-prev { left: 22px; }
     .lightbox-next { right: 22px; }
-    .lightbox-kbd-hint {
-      display: none !important;
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(248, 250, 252, 0.55);
-      font-size: 0.76rem;
-      letter-spacing: 0.02em;
-      pointer-events: none;
-      z-index: 104;
-      white-space: nowrap;
-    }
     @media (max-width: 720px) {
       .lightbox {
         padding: 58px 14px 56px;
@@ -1623,7 +1788,6 @@
       }
       .lightbox-prev { left: 10px; }
       .lightbox-next { right: 10px; }
-      .lightbox-kbd-hint { display: none; }
     }
 
     @media (max-width: 1024px) {
@@ -2278,7 +2442,7 @@
           </div>
         </article>
 
-        <div class="halfday-divider">Day 2 下午（14:00 – 17:30）｜1分钟成片剪辑收尾 · 全班家乡短片展映 · 进阶升单</div>
+        <div class="halfday-divider">Day 2 下午（14:00 – 17:30）｜1分钟成片剪辑收尾 · 全班展映精修 · AIGC 商业变现</div>
 
         <article class="slot-card">
           <button type="button" class="slot-trigger" onclick="toggleSlot(this)">
@@ -2331,25 +2495,252 @@
           <button type="button" class="slot-trigger" onclick="toggleSlot(this)">
             <div class="slot-time-box">
               <div class="slot-time">16:40 – 17:30</div>
-              <div class="slot-period">Day 2 下午｜进阶结业</div>
+              <div class="slot-period">Day 2 下午｜商业变现</div>
             </div>
             <div class="slot-title-box">
-              <h3>进阶路径（9天实战 / 15天考证 / 28天直通就业）与结业扫码</h3>
-              <p class="slot-summary">从 1 分钟家乡文旅短片迈向商业长片接单、工信部官方考证与 28 天直通就业全链路。</p>
+              <h3>AIGC 商业变现全路径：产品广告接单、热门赛道起号与真实账号拆解</h3>
+              <p class="slot-summary">把两天学会的“垫图锁主体 + 视频生成 + 剪辑”直接用在接商单、做带货、起垂直号与赋能本职工作上，看清普通人可复制的赚钱路径。</p>
             </div>
             <div class="slot-badge-col">
-              <span class="media-count-pill">3 个进阶资产与成片</span>
+              <span class="media-count-pill">15 个变现课件与实操视频</span>
               <span class="slot-chevron">▾</span>
             </div>
           </button>
           <div class="slot-panel">
             <ul class="slot-points">
-              <li><strong>9 天集中实战营：</strong>长剧本、9/24 宫格分镜、角色三视图资产库、商业接单实战。</li>
-              <li><strong>15 天精品考证营：</strong>重点考证（工信部 AIGC 官方证书考纲、高频考点精讲与考核作品指导，不说就业）。</li>
-              <li><strong>28 天全能就业营：</strong>全流程工业级项目陪跑、作品集打磨、企业岗位直推，直通就业。</li>
-              <li>结业咨询：高老师 <strong>176 6374 2130</strong>（见下方进阶课程板块与微信二维码）</li>
+              <li><strong>思路切换：学 AI 不一定当导演，而是让手艺直接变现：</strong>同一套“产品/人物垫图 + Seedance 视频 + 剪映 4 轨”技能，直接切入 <strong>① 垂直号接广/橱窗带货</strong>、<strong>② 电商商品图与 AI 商业广告接单</strong>、<strong>③ AI 漫剧/小说推文/企业宣传</strong>、<strong>④ 家装/教培/实体店降本增效</strong>四大方向。</li>
+              <li><strong>商业广告接单实战（《广告(1)》样片库）：</strong>客户给 1 张实拍/白底产品图 → Seedream 5.5 换高级场景且不改 Logo 包装 → Seedance 2.0 跑动态样片、2.5 出终稿 → 剪映加 Slogan 交付；传统实拍上万元，AI 广告成本几十元、报价 500~3000+ 元/条极好成交。</li>
+              <li><strong>真实账号验证：几百粉也能接商单，不必等十万粉：</strong>下方汇总小红书与 B 站 8 个真实账号主页实拍截图（从 780 粉接 3 单的「翩蒲跃迁」、2.4 万粉 AI Q 版养生「小满养生铺」，到 19.6 万粉 AI 猫咪短剧「俊俊和朗朗」），课堂可逐张放大看头像、粉丝数与选题结构，也可直接播放 B 站商业拆解视频。</li>
+              <li><strong>想进一步接大单 / 考证 / 就业：</strong>见下方进阶课程体系（9 天实战营 / 15 天考证营 / 28 天就业营），咨询高老师 <strong>176 6374 2130</strong>。</li>
             </ul>
             <div class="cue-player-deck" data-deck="d2-s5"></div>
+
+            <div class="monetize-showcase">
+              <div class="monetize-block-head">
+                <h4>一、真实在跑的 AIGC 变现账号墙（2026.12.03 小红书 / B 站实拍主页截图）</h4>
+                <span>点击任意主页截图可全屏放大并滚轮缩放查看头像、粉丝数与置顶爆款</span>
+              </div>
+              <div class="acct-wall-grid">
+                <article class="acct-wall-card">
+                  <div class="acct-wall-shot" onclick="openLightbox('media/monetize/acct-xhs-junjun.png', '小红书｜俊俊和朗朗（19.6万粉 · 85.2万赞）— AI 猫咪拟人短剧变现')">
+                    <img src="media/monetize/acct-xhs-junjun.png" alt="俊俊和朗朗小红书主页截图" />
+                    <span class="acct-plat-badge">小红书</span>
+                    <span class="acct-zoom-tip">点击放大</span>
+                  </div>
+                  <div class="acct-wall-body">
+                    <div class="acct-wall-top">
+                      <div class="acct-wall-name">俊俊和朗朗</div>
+                      <span class="acct-wall-fans">19.6万粉 · 85.2万赞</span>
+                    </div>
+                    <div class="acct-wall-role">AI 萌宠拟人短剧（仅 17 篇笔记）</div>
+                    <div class="acct-wall-desc">靠 AI 猫咪做饭/打工连续短剧引爆流量，典型高情绪价值赛道，可接宠物食品、厨具品牌广与橱窗带货。</div>
+                  </div>
+                </article>
+
+                <article class="acct-wall-card">
+                  <div class="acct-wall-shot" onclick="openLightbox('media/monetize/acct-xhs-jiangge.png', '小红书｜姜戈AI笔记（6.5万粉 · 40.4万赞）— AI 宠物 Vlog 与短剧制作')">
+                    <img src="media/monetize/acct-xhs-jiangge.png" alt="姜戈AI笔记小红书主页截图" />
+                    <span class="acct-plat-badge">小红书</span>
+                    <span class="acct-zoom-tip">点击放大</span>
+                  </div>
+                  <div class="acct-wall-body">
+                    <div class="acct-wall-top">
+                      <div class="acct-wall-name">姜戈AI笔记</div>
+                      <span class="acct-wall-fans">6.5万粉 · 40.4万赞</span>
+                    </div>
+                    <div class="acct-wall-role">AI 短剧制作人 · 宠物 Vlog</div>
+                    <div class="acct-wall-desc">置顶《单月涨粉 50 万：1 分钟教你做 AI 宠物 Vlog》，通过 AI 作品吸粉 + 软件商单 + 教程变现。</div>
+                  </div>
+                </article>
+
+                <article class="acct-wall-card">
+                  <div class="acct-wall-shot" onclick="openLightbox('media/monetize/acct-xhs-tomcc.png', '小红书｜汤姆CC的AI工具箱（4.6万粉 · 29.6万赞）— AI 科普与古装短片')">
+                    <img src="media/monetize/acct-xhs-tomcc.png" alt="汤姆CC的AI工具箱小红书主页截图" />
+                    <span class="acct-plat-badge">小红书</span>
+                    <span class="acct-zoom-tip">点击放大</span>
+                  </div>
+                  <div class="acct-wall-body">
+                    <div class="acct-wall-top">
+                      <div class="acct-wall-name">汤姆CC的AI工具箱</div>
+                      <span class="acct-wall-fans">4.6万粉 · 29.6万赞</span>
+                    </div>
+                    <div class="acct-wall-role">AI 知识视频 + 古装短片</div>
+                    <div class="acct-wall-desc">置顶拆解 Vibe 知识视频与 3 分钟电影级古装短片，垂直 AI 工具测评路线，商业广告稳定。</div>
+                  </div>
+                </article>
+
+                <article class="acct-wall-card">
+                  <div class="acct-wall-shot" onclick="openLightbox('media/monetize/acct-bili-guangyu.png', 'B站｜光羽的平行世界（3.0万粉 · 234.4万播放）— AI 电商带货与商业落地')">
+                    <img src="media/monetize/acct-bili-guangyu.png" alt="光羽的平行世界B站主页截图" />
+                    <span class="acct-plat-badge bili">B站</span>
+                    <span class="acct-zoom-tip">点击放大</span>
+                  </div>
+                  <div class="acct-wall-body">
+                    <div class="acct-wall-top">
+                      <div class="acct-wall-name">光羽的平行世界</div>
+                      <span class="acct-wall-fans blue">3.0万粉 · 234万播</span>
+                    </div>
+                    <div class="acct-wall-role">AI 商业落地 · 带货短视频</div>
+                    <div class="acct-wall-desc">专注拆解 AI 带货短视频、数字人直播与企业增长实战，高客单 B 端商业咨询与项目合作变现。</div>
+                  </div>
+                </article>
+
+                <article class="acct-wall-card">
+                  <div class="acct-wall-shot" onclick="openLightbox('media/monetize/acct-xhs-xiaoman.png', '小红书｜小满养生铺（2.4万粉 · 25.2万赞）— AI Q版中式养生科普')">
+                    <img src="media/monetize/acct-xhs-xiaoman.png" alt="小满养生铺小红书主页截图" />
+                    <span class="acct-plat-badge">小红书</span>
+                    <span class="acct-zoom-tip">点击放大</span>
+                  </div>
+                  <div class="acct-wall-body">
+                    <div class="acct-wall-top">
+                      <div class="acct-wall-name">小满养生铺</div>
+                      <span class="acct-wall-fans">2.4万粉 · 25.2万赞</span>
+                    </div>
+                    <div class="acct-wall-role">AI Q 版中式养生（67 篇笔记）</div>
+                    <div class="acct-wall-desc">用 AI 生成可爱拟人插画讲节气食疗与气血养生，完播率高、复购强，适合大健康好物与茶饮带货。</div>
+                  </div>
+                </article>
+
+                <article class="acct-wall-card">
+                  <div class="acct-wall-shot" onclick="openLightbox('media/monetize/acct-xhs-hejiujiu.png', '小红书｜何酒酒的AI记事本（1.5万粉 · 15.5万赞）— AI 室内设计赋能主业')">
+                    <img src="media/monetize/acct-xhs-hejiujiu.png" alt="何酒酒的AI记事本小红书主页截图" />
+                    <span class="acct-plat-badge">小红书</span>
+                    <span class="acct-zoom-tip">点击放大</span>
+                  </div>
+                  <div class="acct-wall-body">
+                    <div class="acct-wall-top">
+                      <div class="acct-wall-name">何酒酒的AI记事本</div>
+                      <span class="acct-wall-fans">1.5万粉 · 15.5万赞</span>
+                    </div>
+                    <div class="acct-wall-role">AI 室内设计 · 平面图出全屋</div>
+                    <div class="acct-wall-desc">让 AI 帮设计师从平面图直接生成全屋效果图与自动建模，把原本熬夜的工作压缩成几分钟谈单利器。</div>
+                  </div>
+                </article>
+
+                <article class="acct-wall-card">
+                  <div class="acct-wall-shot" onclick="openLightbox('media/monetize/acct-xhs-naichadong.png', '小红书｜一口奶茶冻（1.2万粉 · 5.6万赞）— 低粉接广报价与 AI 作图变现拆解')">
+                    <img src="media/monetize/acct-xhs-naichadong.png" alt="一口奶茶冻小红书主页截图" />
+                    <span class="acct-plat-badge">小红书</span>
+                    <span class="acct-zoom-tip">点击放大</span>
+                  </div>
+                  <div class="acct-wall-body">
+                    <div class="acct-wall-top">
+                      <div class="acct-wall-name">一口奶茶冻</div>
+                      <span class="acct-wall-fans">1.2万粉 · 5.6万赞</span>
+                    </div>
+                    <div class="acct-wall-role">低粉好物 / AI 接广拆解</div>
+                    <div class="acct-wall-desc">笔记《不实拍靠 AI 作图接大牌》《5k 粉商单报价 5800》，清晰拆解了普通博主如何靠高审美接广。</div>
+                  </div>
+                </article>
+
+                <article class="acct-wall-card">
+                  <div class="acct-wall-shot" onclick="openLightbox('media/monetize/acct-xhs-pianpu.png', '小红书｜翩蒲跃迁（780粉 · 6453赞）— 700粉接到3个AI商单真实案例')">
+                    <img src="media/monetize/acct-xhs-pianpu.png" alt="翩蒲跃迁小红书主页截图" />
+                    <span class="acct-plat-badge">小红书</span>
+                    <span class="acct-zoom-tip">点击放大</span>
+                  </div>
+                  <div class="acct-wall-body">
+                    <div class="acct-wall-top">
+                      <div class="acct-wall-name">翩蒲跃迁</div>
+                      <span class="acct-wall-fans">780粉 · 6453赞</span>
+                    </div>
+                    <div class="acct-wall-role">实证：700 粉接到 3 个 AI 商单</div>
+                    <div class="acct-wall-desc">直接打破“必须十万粉才能赚钱”的误区：内容垂直且能解决具体问题，几百粉就能拿到首批精准商单。</div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="monetize-block-head">
+                <h4>二、《广告(1)》商业产品实操对照：1 张产品参考图 → 完整商业广告视频</h4>
+                <span>左图点击可全屏看客户产品垫图，右侧可直接播放 AI 生成的商业广告成片</span>
+              </div>
+              <div class="ad-pair-grid">
+                <article class="ad-pair-card">
+                  <div class="ad-pair-media">
+                    <div class="ad-pair-pane">
+                      <img src="media/monetize/ad-xiaomi-su7-ref.png" alt="小米 SU7 Max 产品垫图" onclick="openLightbox('media/monetize/ad-xiaomi-su7-ref.png', '商业广告参考图 1：小米 SU7 Max（新能源汽车）')" />
+                      <span class="ad-pane-tag">产品垫图</span>
+                    </div>
+                    <div class="ad-pair-pane">
+                      <video controls preload="none" poster="media/monetize/ad-xiaomi-su7.jpg" src="media/monetize/ad-xiaomi-su7.mp4"></video>
+                      <span class="ad-pane-tag">广告成片</span>
+                    </div>
+                  </div>
+                  <div class="ad-pair-body">
+                    <div class="ad-pair-title">小米 SU7 Max</div>
+                    <div class="ad-pair-sub">新能源汽车｜车身漆面反光与动态追踪，4S 店/汽车自媒体刚需</div>
+                  </div>
+                </article>
+
+                <article class="ad-pair-card">
+                  <div class="ad-pair-media">
+                    <div class="ad-pair-pane">
+                      <img src="media/monetize/ad-estee-serum-ref.png" alt="雅诗兰黛小棕瓶参考图" onclick="openLightbox('media/monetize/ad-estee-serum-ref.png', '商业广告参考图 2：雅诗兰黛小棕瓶（美妆护肤）')" />
+                      <span class="ad-pane-tag">产品垫图</span>
+                    </div>
+                    <div class="ad-pair-pane">
+                      <video controls preload="none" poster="media/monetize/ad-estee-serum.jpg" src="media/monetize/ad-estee-serum.mp4"></video>
+                      <span class="ad-pane-tag">广告成片</span>
+                    </div>
+                  </div>
+                  <div class="ad-pair-body">
+                    <div class="ad-pair-title">雅诗兰黛小棕瓶</div>
+                    <div class="ad-pair-sub">美妆护肤｜滴管精华与玻璃质感锁定，电商主图与种草短片标配</div>
+                  </div>
+                </article>
+
+                <article class="ad-pair-card">
+                  <div class="ad-pair-media">
+                    <div class="ad-pair-pane">
+                      <img src="media/monetize/ad-pepsi-ref.png" alt="百事可乐参考图" onclick="openLightbox('media/monetize/ad-pepsi-ref.png', '商业广告参考图 3：百事可乐（快消饮品）')" />
+                      <span class="ad-pane-tag">产品垫图</span>
+                    </div>
+                    <div class="ad-pair-pane">
+                      <video controls preload="none" poster="media/monetize/ad-pepsi.jpg" src="media/monetize/ad-pepsi.mp4"></video>
+                      <span class="ad-pane-tag">广告成片</span>
+                    </div>
+                  </div>
+                  <div class="ad-pair-body">
+                    <div class="ad-pair-title">百事可乐</div>
+                    <div class="ad-pair-sub">快消饮品｜水花飞溅与冰镇氛围，餐饮连锁/本地商家引流常用</div>
+                  </div>
+                </article>
+
+                <article class="ad-pair-card">
+                  <div class="ad-pair-media">
+                    <div class="ad-pair-pane">
+                      <img src="media/monetize/ad-huawei-pura90-ref.png" alt="华为 Pura 90 参考图" onclick="openLightbox('media/monetize/ad-huawei-pura90-ref.png', '商业广告参考图 4：华为 Pura 90（3C 数码）')" />
+                      <span class="ad-pane-tag">产品垫图</span>
+                    </div>
+                    <div class="ad-pair-pane">
+                      <video controls preload="none" poster="media/monetize/ad-huawei-pura90.jpg" src="media/monetize/ad-huawei-pura90.mp4"></video>
+                      <span class="ad-pane-tag">广告成片</span>
+                    </div>
+                  </div>
+                  <div class="ad-pair-body">
+                    <div class="ad-pair-title">华为 Pura 90</div>
+                    <div class="ad-pair-sub">3C 数码｜金属边框与镜头细节保持一致，适合数码带货与新品开箱</div>
+                  </div>
+                </article>
+
+                <article class="ad-pair-card">
+                  <div class="ad-pair-media">
+                    <div class="ad-pair-pane">
+                      <img src="media/monetize/ad-hermes-ref.png" alt="爱马仕皮具参考图" onclick="openLightbox('media/monetize/ad-hermes-ref.png', '商业广告参考图 5：爱马仕皮具（轻奢箱包）')" />
+                      <span class="ad-pane-tag">产品垫图</span>
+                    </div>
+                    <div class="ad-pair-pane">
+                      <video controls preload="none" poster="media/monetize/ad-hermes.jpg" src="media/monetize/ad-hermes.mp4"></video>
+                      <span class="ad-pane-tag">广告成片</span>
+                    </div>
+                  </div>
+                  <div class="ad-pair-body">
+                    <div class="ad-pair-title">爱马仕皮具</div>
+                    <div class="ad-pair-sub">轻奢箱包｜高定光影场景替代实拍棚租，服装箱包电商极省成本</div>
+                  </div>
+                </article>
+              </div>
+            </div>
           </div>
         </article>
       </div>
@@ -2438,13 +2829,7 @@
 
     <div class="lightbox-inner" onclick="event.stopPropagation()">
       <div class="lightbox-media-wrap" id="lightboxMediaWrap"></div>
-      <div class="lightbox-caption-bar">
-        <div id="lightboxCaptionTitle" class="lightbox-caption-title"></div>
-        <div id="lightboxCaptionDesc" class="lightbox-caption-desc"></div>
-      </div>
     </div>
-
-    <div class="lightbox-kbd-hint">快捷键：滚轮缩放 · 左键拖拽 · 双击复位 · ← 上一个 · → 下一个 · Esc 关闭</div>
   </div>
 
   <script>
@@ -2524,9 +2909,21 @@
         { title: '展映标杆 3：安徽《青山有幸》', type: 'video', src: 'media/stu-anhui-qingshan.mp4', poster: 'media/stu-anhui-qingshan.jpg', desc: '宏大收尾与字幕落款参考' }
       ],
       'd2-s5': [
-        { title: '进阶长片案例：《嘞个“千翻儿”回来了》正片', type: 'video', src: 'media/stu-qianfaner.mp4', poster: 'media/stu-qianfaner.jpg', desc: '9天实战营多角色多场景家乡故事长片' },
-        { title: '进阶参考：《文物天团闯丝路》', type: 'video', src: 'media/stu-wenwu.mp4', poster: 'media/stu-wenwu.jpg', desc: 'IP 文旅科普长片工业化交付标杆' },
-        { title: '进阶资产：现代26智慧乡村全景', type: 'image', src: 'media/cul-ref-village26.png', desc: '9天集中营场景资产库示范' }
+        { title: '教学图解 1：普通人最易落地的 4 条 AIGC 商业变现赛道', type: 'image', src: 'media/monetize/teach-monetize-tracks.png', desc: '自媒体起号接广 / 电商商品广告接单 / AI漫剧外包 / 传统行业降本增效' },
+        { title: '教学图解 2：小红书 & B 站 8 个真实 AIGC 变现账号主页看板', type: 'image', src: 'media/monetize/teach-monetize-accounts.png', desc: '从 780 粉接 3 单到 19.6 万粉 AI 短剧，实拍头像、粉丝数与定位拆解' },
+        { title: '教学图解 3：零实拍《广告(1)》商业接单 3 步标准流', type: 'image', src: 'media/monetize/teach-monetize-ad-workflow.jpg', desc: '1 张产品垫图 + Seedance 分级生成 + 剪映加字交付，5 大行业实操对照' },
+        { title: 'B站案例 1：20 条中式养生视频涨粉 40 万（普通人可复制）', type: 'video', src: 'media/monetize/bili-yangsheng-40w.mp4', poster: 'media/monetize/bili-yangsheng-40w.jpg', desc: '大健康/Q版科普类高完播高变现起号逻辑拆解' },
+        { title: 'B站案例 2：AI 宠物短视频 73 万粉丝变现拆解', type: 'video', src: 'media/monetize/bili-pet-73w.mp4', poster: 'media/monetize/bili-pet-73w.jpg', desc: 'AI 拟人萌宠剧情号流量密码与接广/带货变现路径' },
+        { title: 'B站案例 3：30 天狂揽 38 万粉的 AI 猫咪赛道拆解', type: 'video', src: 'media/monetize/bili-pet-38w.mp4', poster: 'media/monetize/bili-pet-38w.jpg', desc: '低门槛萌宠短剧批量复制与变现方法论' },
+        { title: 'B站案例 4：如何用 AI 视频接单做广告（5 步搞定产品一致性）', type: 'video', src: 'media/monetize/bili-ad-orders.mp4', poster: 'media/monetize/bili-ad-orders.jpg', desc: '从分镜、产品垫图到商业交付的完整接单流' },
+        { title: 'B站案例 5：一个能带货的 AI 短视频如何生成（电商实战）', type: 'video', src: 'media/monetize/bili-ai-daihuo.mp4', poster: 'media/monetize/bili-ai-daihuo.jpg', desc: '商品出镜、卖点展示与转化型带货短视频实操' },
+        { title: 'B站案例 6：AI 漫剧最真实的 5 种商业变现模式', type: 'video', src: 'media/monetize/bili-manju-5modes.mp4', poster: 'media/monetize/bili-manju-5modes.jpg', desc: '分账、投流、小说推文、定制外包与矩阵号对比' },
+        { title: 'B站案例 7：5 个高收益 AI 变现真实案例合集', type: 'video', src: 'media/monetize/bili-5cases.mp4', poster: 'media/monetize/bili-5cases.jpg', desc: '适合课堂投屏给学员拓宽“AI 还能帮哪些行业赚钱”的视野' },
+        { title: 'B站案例 8：AI 视频制作变现思路全盘点', type: 'video', src: 'media/monetize/bili-ai-monetize.mp4', poster: 'media/monetize/bili-ai-monetize.jpg', desc: '接单渠道、报价策略与副业起步避坑建议' },
+        { title: '商业样片 1：《小米 SU7 Max》AI 汽车动态广告', type: 'video', src: 'media/monetize/ad-xiaomi-su7.mp4', poster: 'media/monetize/ad-xiaomi-su7.jpg', desc: '《广告(1)》作品库：产品参考图锁定车型漆面与轮毂动态' },
+        { title: '商业样片 2：《雅诗兰黛小棕瓶》美妆护肤微距广告', type: 'video', src: 'media/monetize/ad-estee-serum.mp4', poster: 'media/monetize/ad-estee-serum.jpg', desc: '《广告(1)》作品库：滴管精华与琥珀玻璃瓶身一致性展示' },
+        { title: '商业样片 3：《百事可乐》快消饮品水花视觉广告', type: 'video', src: 'media/monetize/ad-pepsi.mp4', poster: 'media/monetize/ad-pepsi.jpg', desc: '《广告(1)》作品库：产品包装与高速流体视觉冲击' },
+        { title: '同源进阶参考：企业定制《顺丰公会宣传片》&《嘞个“千翻儿”回来了》', type: 'video', src: 'media/stu-qianfaner.mp4', poster: 'media/stu-qianfaner.jpg', desc: '9天实战营商业定制与多角色长片交付标杆' }
       ]
     };
 
@@ -2742,8 +3139,6 @@
     function renderLightboxItem() {
       var wrap = document.getElementById('lightboxMediaWrap');
       var counterEl = document.getElementById('lightboxCounterText');
-      var titleEl = document.getElementById('lightboxCaptionTitle');
-      var descEl = document.getElementById('lightboxCaptionDesc');
       var prevBtn = document.getElementById('lightboxPrev');
       var nextBtn = document.getElementById('lightboxNext');
 
@@ -2756,8 +3151,6 @@
 
       var total = items.length;
       counterEl.textContent = (LIGHTBOX_STATE.index + 1) + ' / ' + total;
-      titleEl.textContent = item.title || '';
-      descEl.textContent = item.desc || '';
 
       var showNav = total > 1;
       prevBtn.classList.toggle('is-hidden-nav', !showNav);
@@ -2856,8 +3249,6 @@
       resetLightboxZoom();
 
       document.getElementById('lightboxCounterText').textContent = '1 / 1';
-      document.getElementById('lightboxCaptionTitle').textContent = caption || '';
-      document.getElementById('lightboxCaptionDesc').textContent = '';
       document.getElementById('lightboxPrev').classList.add('is-hidden-nav');
       document.getElementById('lightboxNext').classList.add('is-hidden-nav');
 
