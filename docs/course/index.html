@@ -3087,6 +3087,10 @@
       card.classList.toggle('is-open');
       if (willOpen) {
         card.querySelectorAll('.cue-player-deck').forEach(renderSingleDeck);
+        // Some mobile WebViews do not recheck lazy images after expanding a hidden panel.
+        card.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+          img.loading = 'eager';
+        });
       }
     }
 
