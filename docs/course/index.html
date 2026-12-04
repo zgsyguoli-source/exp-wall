@@ -2234,7 +2234,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">AI 教学大框架｜先建认知，再看课件实操</h2>
-          <p class="section-sub">工具清单与国内外模型对比已直接收入下方《Day 1 上午》随堂课件图片展示，支持点击全屏、滚轮缩放与拖拽讲解。</p>
+          <p class="section-sub">工具清单与国内外工具选择已直接收入下方《Day 1 上午》随堂课件图片展示，支持点击全屏、滚轮缩放与拖拽讲解。</p>
         </div>
       </div>
 
@@ -2248,11 +2248,11 @@
           <p class="fw-lead"><strong>做视频只是 AIGC 的一个方向，不是全部。</strong>写方案、做海报、改装修图、办公提效都是 AIGC——只因两天时间有限，我们挑最综合的「做一条完整视频」带大家把底层闭环跑通，课后回自己行业或拓展新方向就能胸有成竹。</p>
           <ul class="fw-point-list">
             <li><strong>先懂框架再学软件：</strong>软件会换代，但「定目标 → Agent/大模型编排 → 垫图稳住资产 → 整合交付」这套通用框架永远不变。</li>
-            <li><strong>分清聊天 AI 与 Agent：</strong>豆包/DeepSeek 像问路顾问只给建议；<strong>WorkBuddy 是 Agent（智能体）</strong>，像带《操作手册（Skill）》的副导演/代驾，能按步骤直接帮你把活干完。</li>
+            <li><strong>按本课任务分工：</strong>豆包可用于前期选题、45–60秒脚本、旁白与分镜文字草稿，老师最近使用体验不错。人核对地名、事实和情绪后，交给Qoder IDE的Agent按课程Skill整理项目文本文件，再由人到LibTV生成图片和视频，用剪映剪辑。这是本课任务分工，不给工具能力划死线。</li>
             <li><strong>借一条短片练透全流程：</strong>这两天不死背参数，先把整套工作流走通，回去做电商图、家装效果图、自媒体或短剧一通百通。</li>
           </ul>
           <div class="fw-bottom-note" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-            <span>🖼️ <strong>课件图解直达：</strong>《AIGC 全局认知地图》《国内外主流 AI 模型对比》《国内实战工具箱（含 Agent 详解）》已放入下方随堂素材播放台。</span>
+            <span>🖼️ <strong>课件图解直达：</strong>《AIGC 全局认知地图》《国内外AI工具：按任务选择》《实战工具分工（含Qoder IDE）》已放入下方随堂素材播放台。</span>
             <button type="button" class="filter-btn active" style="padding:6px 14px;font-size:0.8rem;" onclick="openDeckLightbox('d1-s1', 0)">全屏打开课件图解</button>
           </div>
         </article>
@@ -2336,13 +2336,14 @@
               <p class="slot-summary">下午起全班统一聚焦 45–60 秒家乡/当地故事文旅宣传片，拆解《徽州归旅》《千韵江淮》《雾都乐游记》《文物天团闯丝路》《剑影丹青》等代表作。</p>
             </div>
             <div class="slot-badge-col">
-              <span class="media-count-pill">7 个文旅拆解素材</span>
+              <span class="media-count-pill">8 个文旅拆解素材</span>
               <span class="slot-chevron">▾</span>
             </div>
           </button>
           <div class="slot-panel">
             <ul class="slot-points">
-              <li><strong>统一定向 &amp; 混合选题：</strong>全班统一制作 <strong>45–60 秒以内</strong>家乡/当地故事文旅短片；可先用 <strong>豆包</strong> 辅助发散，再由自己用“谁、想要什么、被什么阻挡、情感落点”定下唯一切口。</li>
+              <li><strong>统一定向与豆包起稿：</strong>豆包可用于前期选题、45–60秒脚本、旁白与分镜文字草稿，老师最近使用体验不错。人核对地名、事实和情绪后，交给Qoder IDE的Agent按课程Skill整理项目文本文件，再由人到LibTV生成图片和视频，用剪映剪辑。这是本课任务分工，不给工具能力划死线。 用“谁、想要什么、被什么阻挡、情感落点”确定唯一切口。</li>
+              <li><strong>豆包可复制示例：</strong><p>请帮我策划一条45–60秒的家乡文旅短片，地点是江苏溧阳，切口是清晨一杯白茶，情绪是温暖、想家。先给3个小选题并推荐一个，再按开篇远景→中景风物→特写烟火→留白收尾，写各段时长、旁白和4–6个分镜文字草稿。不编造地名、历史和特产知识，不确定处标注待核实。只输出文字草稿。</p>核对后保留草稿，下一时段存成Markdown文件交给Qoder。</li>
               <li><strong>分级资产命名与四段式：</strong>建好 4 级文件夹，文件按“地点/角色+状态”命名防瞬移变脸；按“开篇远景 → 中景风物 → 特写烟火 → 留白金句”黄金四段式展开。</li>
             </ul>
             <div class="cue-player-deck" data-deck="d1-s3"></div>
@@ -2356,17 +2357,25 @@
               <div class="slot-period">Day 1 下午｜手搓→Skill→LibTV</div>
             </div>
             <div class="slot-title-box">
-              <h3>先手搓大白话 → WorkBuddy Skill 一键优化 → 进 LibTV 出图</h3>
-              <p class="slot-summary">先手打 4 要素大白话提示词建立画面感，再用 WorkBuddy Skill 扩写润色成专业中文提示词，最后进 LibTV（Seedream 5.5）出基准图。</p>
+              <h3>先手搓大白话 → Qoder IDE 按 Skill 整理 → 进 LibTV 出图</h3>
+              <p class="slot-summary">先手打 4 要素大白话提示词建立画面感，再用 Qoder IDE 按课程 Skill 整理分镜和提示词文件，最后进 LibTV（Seedream 5.5）出基准图。</p>
             </div>
             <div class="slot-badge-col">
-              <span class="media-count-pill">5 个对比与参考图解</span>
+              <span class="media-count-pill">6 个对比与参考图解</span>
               <span class="slot-chevron">▾</span>
             </div>
           </button>
           <div class="slot-panel">
             <ul class="slot-points">
-              <li><strong>手搓 → WorkBuddy Skill → LibTV：</strong>① 先手打大白话（比例 + 地域光线 + 主角动作 + 质感）→ ② 打开 <code>workbuddy.ai</code> 选文生图+图生图统一 Skill <code>aigc-image-prompt-2day</code> 一键润色 → ③ 复制进 LibTV（<code>liblib.tv</code>）选【Seedream 5.5】出图。</li>
+              <li><strong>先手写试一轮：</strong>按比例、地域光线、主角动作、质感写一句，在LibTV出图，再比较Skill整理后的结果。</li>
+              <li><strong>1．下载安装与打开项目：</strong><p>到 https://qoder.com/zh/download#ide 下载对应系统的Qoder IDE安装包，安装、启动并登录。在桌面建立“家乡文旅”文件夹，内建01_参考与选题、02_基准与分镜图、03_视频素材、04_成片交付。点“文件→打开文件夹”，选择“家乡文旅”，左侧应看到4个子文件夹。</p></li>
+              <li><strong>2．保存豆包草稿：</strong><p>在左侧01_参考与选题文件夹中新建豆包脚本草稿.md，粘贴已核对地名、事实和情绪的文字，按Ctrl+S保存。.md是可直接阅读编辑的文本文件。</p></li>
+              <li><strong>3．AI侧栏：</strong><p>打开AI侧栏，选Ask理解文件，问“请解释项目各文件夹做什么”；要创建或修改文件时切到Agent。输入@，从列表选择要引用的文件。</p></li>
+              <li><strong>4．课程Skill安装：</strong><p>两个Skill是课程自备资料，不是Qoder内置功能。ZIP先解压，把各技能文件夹放入项目根目录.qoder/skills，确认实际文件为.qoder/skills/aigc-image-prompt-2day/SKILL.md和.qoder/skills/seedance-2-video-prompt/SKILL.md，不要多套一层文件夹。重启IDE并打开项目，在AI输入框输入/查看技能列表；未出现先检查路径与SKILL.md文件名。</p></li>
+              <li><strong>5．豆包到Qoder交接（Agent）：</strong><p>请读取 @01_参考与选题/豆包脚本草稿.md，这是我已核对地名、事实和情绪的草稿。保留主题和旁白，把4–6个分镜整理成表格（镜号、景别、动作、旁白、建议时长），保存为01_参考与选题/分镜表.md，疑点列出，不要自行补写事实。</p></li>
+              <li><strong>6．手动调用图片Skill：</strong><p>/aigc-image-prompt-2day 请结合 @01_参考与选题/分镜表.md，把我手写的“横屏16比9，春天早上的溧阳茶山，有薄雾，一位阿姨采茶，温暖真实”整理成基准图和4–6条分镜提示词，统一人物服饰与色调，保留远景、中景、特写和结尾留白，保存到01_参考与选题/生图提示词.md。只整理文本。</p></li>
+              <li><strong>7．查看变更与交接：</strong><p>在变更视图逐项检查，新建或修改正确的内容接受，不合适的拒绝并说明修改要求。打开分镜表.md与生图提示词.md复核。Qoder本课只整理文本文件，不直接自动操作LibTV，也不直接生成视频。由人复制确认后的提示词到LibTV，选择Seedream 5.5出图并下载。</p></li>
+              <li><strong>官方来源：</strong><a href="https://qoder.com/zh/download#ide" target="_blank" rel="noopener"><u>IDE下载</u></a> · <a href="https://docs.qoder.com/zh/quick-start" target="_blank" rel="noopener"><u>快速开始</u></a> · <a href="https://docs.qoder.com/zh/extensions/skills" target="_blank" rel="noopener"><u>Skills文档</u></a>。</li>
               <li><strong>出图铁律：</strong>不用背英文参数、画面先不加字、一次只微调一个地方风物细节。</li>
             </ul>
             <div class="cue-player-deck" data-deck="d1-s4"></div>
@@ -2391,7 +2400,7 @@
           <div class="slot-panel">
             <ul class="slot-points">
               <li><strong>15:35–16:20：</strong>在 LibTV 锁定 <code>00_文旅基准图.png</code>（视觉资产锚点；主角外貌放提示词最前面且绝不删减）。</li>
-              <li><strong>16:20–17:10：</strong>配合 WorkBuddy <code>aigc-image-prompt-2day</code> 用“<strong>景别机位 + 画面动作 + 无文字无水印</strong>”三段式垫图延展 <code>01_远景定场</code> → <code>02_中景烟火</code> → <code>03_特写风物</code> → <code>04_留白收尾</code>，拉开景别曲线。</li>
+              <li><strong>16:20–17:10：</strong>Qoder Agent手动输入<code>/aigc-image-prompt-2day</code>，用@引用分镜表，按“景别机位 + 画面动作 + 无文字无水印”整理图生图提示词并保存到01_参考与选题/生图提示词.md，查看变更接受/拒绝。人到LibTV上传基准图垫图，延展远景→中景→特写→留白收尾。</li>
             </ul>
             <div class="cue-player-deck" data-deck="d1-s5"></div>
           </div>
@@ -2465,6 +2474,7 @@
           </button>
           <div class="slot-panel">
             <ul class="slot-points">
+              <li><strong>先手写再用Skill：</strong>先在LibTV手写试1–2条，再对比。视频Skill先解压到.qoder/skills/seedance-2-video-prompt/SKILL.md，重启IDE并输入/检查。Qoder Agent可复制请求：<p>/seedance-2-video-prompt 请读取 @01_参考与选题/分镜表.md，按各镜已有首帧内容整理动态提示词，每镜只用单一运镜和小幅动作，不重复堆砌人物外貌，保存到01_参考与选题/视频提示词.md。不直接生成视频。</p>查看变更接受/拒绝，人工确认后复制到LibTV，上传对应首帧图生成。</li>
               <li>每段生成 3.5–5 秒稳态素材，优先保留构图稳定、人物不融化、有自然微动的片段，备足 45–60 秒成片素材池。</li>
             </ul>
             <div class="cue-player-deck" data-deck="d2-s2"></div>
@@ -2864,9 +2874,9 @@
   <script>
     var DECK_DATA = {
       'd1-s1': [
-        { title: 'AIGC 全局认知地图（先搭框架 → 借短片跑通闭环）', type: 'image', src: 'media/teach-ai-landscape.jpg', desc: '先说明白：做视频只是 AIGC 众多方向之一，两天时间有限，借一条短片走通「需求→Agent 编排→参考图锁资产→交付」通用框架' },
-        { title: '国内外主流 AI 模型客观对比一览表（含官方 Logo）', type: 'image', src: 'media/teach-domestic-vs-foreign.jpg', desc: '一图对比 OpenAI（GPT-6.2 Sol / GPT Image）、Google（Gemini Carbon / Hydrogen 氢模型 / Nano Banana 2.1 / Veo）、Anthropic（Claude Opus 5.5 / Fable 5.2）与国内 Seedream 5.5 / Seedance 2.0，客观说明差距与 9/15 天进阶衔接' },
-        { title: '国内实战工具箱（聊天助手 vs WorkBuddy Agent vs 画面平台）', type: 'image', src: 'media/teach-domestic-tools.jpg', desc: '讲透豆包/千问/Kimi（聊天顾问）与 WorkBuddy（装上 Skill 就能干活的 Agent 副导演），以及 LibTV（Seedream 5.5 + Seedance 2.0/Mini）/剪映的分工' },
+        { title: 'AIGC 全局认知地图（先搭框架 → 借短片跑通闭环）', type: 'image', src: 'media/teach-qoder-landscape.jpg', desc: '先说明白：做视频只是 AIGC 众多方向之一，两天时间有限，借一条短片走通「豆包起稿→人核对→Qoder整理→LibTV生成→剪映交付」通用框架' },
+        { title: '国内外AI工具：按任务选择', type: 'image', src: 'media/teach-qoder-comparison.jpg', desc: '豆包/DeepSeek/千问/Kimi及ChatGPT/Gemini/Claude辅助文字；Qoder Agent整理项目文件；LibTV等平台生成，剪映剪辑。按任务、预算与上手条件选择，不做绝对排名' },
+        { title: '实战工具分工（豆包起稿 / Qoder整理 / LibTV生成）', type: 'image', src: 'media/teach-qoder-tools.jpg', desc: '豆包写脚本与旁白；人核对后交Qoder按课程Skill整理文本，LibTV生成，剪映交付' },
         { title: '什么是 AIGC？远不止做视频，借一条片跑通全行业底座', type: 'image', src: 'media/teach-what-is-aigc.jpg', desc: '开场框架图：先看清 AIGC 在文案/设计/办公/视频的多方向全貌，再借“做一条短片”练透相通的底层工作流' },
         { title: '各行各业都在用 AI 做什么？（4大场景图谱）', type: 'image', src: 'media/teach-cross-industry.jpg', desc: '家装设计 / 实体餐饮 / 自媒体 / 短剧漫剧真实落地' },
         { title: 'AI 进化震撼对比：威尔史密斯吃意大利面（2023→2026）', type: 'video', src: 'media/bili-will-smith-spaghetti.mp4', desc: 'B站经典对比（BV1G1ak6sECd）：从鬼畜崩坏到以假乱真的发展速度' },
@@ -2885,6 +2895,7 @@
         { title: '元气森林（快消饮品短片）', type: 'video', src: 'media/ad-genki.mp4', poster: 'media/ad-genki.jpg', desc: '实体零售与快消行业落地参考（下午将切入全班统一主题）' }
       ],
       'd1-s3': [
+        { title: '豆包脚本与Qoder交接', type: 'image', src: 'media/teach-doubao-script.jpg', desc: '选题、45–60秒脚本、旁白与分镜草稿 → 人核对地名事实和情绪 → 保存Markdown交Qoder' },
         { title: '个人家乡/当地故事文旅选题卡（大屏填空模板）', type: 'image', src: 'media/teach-cultural-topic.jpg', desc: '统一定向：1 分钟以内家乡故事 · 风物 / 老街美食 / 非遗 / 记忆' },
         { title: '45~60 秒文旅短片黄金结构拆解', type: 'image', src: 'media/teach-cultural-structure.jpg', desc: '开篇远景定场 → 中景风物展开 → 特写烟火细节 → 留白金句收尾' },
         { title: '安徽文旅《徽州归旅》', type: 'video', src: 'media/stu-anhui-huizhou.mp4', poster: 'media/stu-anhui-huizhou.jpg', desc: '水墨转实景 + 徽州归乡故事线拆解' },
@@ -2894,9 +2905,10 @@
         { title: '水彩历史风物拆解：《剑影丹青》', type: 'video', src: 'media/stu-jianyingdanqing.mp4', poster: 'media/stu-jianyingdanqing.jpg', desc: '拆解看点：手绘水彩质感贯穿全片、戴眼镜女青年侧颜特写切民国江城航拍大远景再落回雕像逆光收尾，典型“小人物切入大时代”人文情绪线' }
       ],
       'd1-s4': [
+        { title: 'Qoder IDE零基础操作', type: 'image', src: 'media/teach-qoder-quickstart.jpg', desc: '下载安装登录 → 打开文件夹 → Ask理解、Agent修改 → @引用 → 课程Skill安装与/调用 → 接受或拒绝变更' },
         { title: '对比反面示范（手搓提示词版）：晨雾茶园采茶人', type: 'image', src: 'media/demo-tea-manual.jpg', desc: '手搓版问题：人物面部过度磨皮像“AI网红脸”、皮肤发油有塑料反光感、色彩过饱和、缺少真实清晨空气感与服饰纹理。' },
         { title: '对比正面标杆（aigc-image-prompt-2day 优化版）：晨雾茶园采茶人', type: 'image', src: 'media/demo-tea-optimized.jpg', desc: 'Skill 优化版优点：去油腻、人物肤色自然有真实岁月肌理，粗布衣衫与竹笠细节逼真，清晨丁达尔光穿透茶园层次分明、露水质感真实，直接达到电影实拍截图水准。' },
-        { title: 'LibTV 三步出大片工作流（投屏图解）', type: 'image', src: 'media/teach-libtv-workflow.jpg', desc: '大白话出基准图 → 垫图延展分镜 → 图生视频稳态出片' },
+        { title: '豆包 → Qoder IDE → LibTV 工作流', type: 'image', src: 'media/teach-qoder-workflow.jpg', desc: '豆包草稿经人核对 → Qoder整理分镜与提示词文件 → 人复制到LibTV生成 → 剪映交付' },
         { title: '文旅基准图参考：现代民宿小院', type: 'image', src: 'media/cul-ref-homestay.jpg', desc: '主体建筑清晰、光线温暖、画面无乱码字' },
         { title: '文旅基准图参考：橘子园风物', type: 'image', src: 'media/cul-ref-orange.jpg', desc: '地方特产与自然光影基准图' }
       ],
